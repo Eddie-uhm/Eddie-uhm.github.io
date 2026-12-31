@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智察 · 居住服务品质风控与 AI 汇报工作台 (MVP)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">智察</div>
+      <div>
+        <h1>
+          居住服务品质风控与 AI 汇报工作台
+          <span class="mvp-badge">V2.5 风控×ChatBI×AI交付</span>
+        </h1>
+        <div class="brand-sub">多表交叉核对 · 员工跨月挪单反舞弊 · 搬家指定套利筛查 · AI 归因与人工校验闭环</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn btn-ghost-dark" href="./portfolio.html" target="_blank" style="text-decoration:none;">📑 查看 5 页作品集 (可存PDF)</a>
+      <button class="btn btn-ghost-dark" id="btn-llm-config">⚙️ 接入真实大模型 API</button>
+      <button class="btn btn-primary" id="btn-export-csv-top">📥 导出异常问题清单 CSV</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 数据导入与多表核对状态栏 -->
+    <section class="datasource-bar">
+      <div class="ds-status">
+        <span class="dot-live"></span>
+        <div>
+          <strong id="ds-label">正在加载示例数据...</strong>
+          <span style="margin-left:10px;color:var(--text-muted);" id="ds-counts"></span>
+        </div>
+      </div>
+      <div class="ds-controls">
+        <button class="btn btn-sm" id="btn-load-sample">🔄 恢复脱敏示例数据</button>
+        <button class="btn btn-sm" id="btn-upload-perf">📤 上传绩效表 CSV</button>
+        <button class="btn btn-sm" id="btn-upload-moving">📤 上传搬家表 CSV</button>
+        <button class="btn btn-sm" id="btn-dl-perf">⬇️ 下载绩效模板</button>
+        <button class="btn btn-sm" id="btn-dl-moving">⬇️ 下载搬家模板</button>
+        <input type="file" id="input-perf-csv" class="file-input-hidden" accept=".csv" />
+        <input type="file" id="input-moving-csv" class="file-input-hidden" accept=".csv" />
+      </div>
+    </section>
+
+    <!-- V2.0 数据质量预检 & 智能拖拽导入区 -->
+    <section class="dq-drop-wrap">
+      <div id="dq-bar" class="dq-bar"></div>
+      <div id="smart-dropzone" class="smart-dropzone" title="将任意员工绩效或搬家履约 CSV 文件拖到这里">
+        📥 将 <code>.csv</code> 表格拖放至此（自动识别绩效表 / 搬家表并重算）
+      </div>
+    </section>
+
+    <!-- 核心 KPI 概览 -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label"><span>多表核查总记录数</span><span>📊</span></div>
+        <div class="kpi-value" id="kpi-total">0</div>
+        <div class="kpi-desc" id="kpi-total-desc">跨表自动对齐校验中</div>
+      </div>
+      <div class="kpi-card danger">
+        <div class="kpi-label"><span>疑似「跨月挪单冲绩效」</span><span>🚨</span></div>
+        <div class="kpi-value" id="kpi-seesaw">0 组</div>
+        <div class="kpi-desc" id="kpi-seesaw-desc">跷跷板式轮流冲S档</div>
+      </div>
+      <div class="kpi-card warning">
+        <div class="kpi-label"><span>疑似「搬家指定空转套利」</span><span>⚠️</span></div>
+        <div class="kpi-value" id="kpi-moving">0 单</div>
+        <div class="kpi-desc" id="kpi-moving-desc">短时/无轨迹/补贴倒挂</div>
+      </div>
+      <div class="kpi-card success">
+        <div class="kpi-label"><span>本月拦截风控敞口 / 提效</span><span>🛡️</span></div>
+        <div class="kpi-value" id="kpi-saved">¥0</div>
+        <div class="kpi-desc" id="kpi-saved-desc">人工查表 4.5h/月 → < 2 分钟</div>
+      </div>
+    </section>
+
+    <!-- 四大工作台模块切换 -->
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-seesaw">
+        🔄 场景一：员工挪单冲绩效核查
+        <span class="tab-count" id="badge-tab-seesaw">0</span>
+      </button>
+      <button class="tab-btn" data-tab="tab-moving">
+        🚚 场景二：搬家指定套利核查
+        <span class="tab-count" id="badge-tab-moving">0</span>
+      </button>
+      <button class="tab-btn" data-tab="tab-ai">
+        ✨ AI 智能归因与整改汇报
+      </button>
+      <button class="tab-btn" data-tab="tab-delivery">
+        🚀 AI 产品交付与整改工单
+        <span class="tab-count" id="badge-tab-delivery">0</span>
+      </button>
+      <button class="tab-btn" data-tab="tab-chatbi">
+        💬 ChatBI 问数与 SQL
+      </button>
+      <button class="tab-btn" data-tab="tab-prd">
+        📐 产品逻辑与防误杀说明 (PRD)
+      </button>
+    </nav>
+
+    <!-- ================= TAB 1：员工挪单冲绩效核查 ================= -->
+    <section id="tab-seesaw" class="tab-panel active">
+      <div class="rule-panel">
+        <div class="rule-header">
+          <div class="rule-title">🎛️ 产品经理可配置风控规则引擎（拖动阈值实时重算）</div>
+          <label style="font-size:12.5px;display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--success);font-weight:600;">
+            <input type="checkbox" id="rule-leave-exempt" checked style="accent-color:var(--success);width:15px;height:15px;" />
+            开启考勤病假/休假防误杀自动豁免
+          </label>
+        </div>
+        <div class="rule-grid">
+          <div class="rule-item">
+            <label><span>S 档阶梯绩效门槛</span><span class="rule-val" id="val-high-tier">28 单</span></label>
+            <input type="range" id="rule-high-tier" min="20" max="38" value="28" />
+            <div class="rule-hint">触发高额阶梯提成的月度单量线</div>
+          </div>
+          <div class="rule-item">
+            <label><span>相邻月单量波动警戒</span><span class="rule-val" id="val-swing">60%</span></label>
+            <input type="range" id="rule-swing" min="30" max="85" value="60" />
+            <div class="rule-hint">一月爆单、次月骤降的锯齿幅度</div>
+          </div>
+          <div class="rule-item">
+            <label><span>归属/实服偏差阈值</span><span class="rule-val" id="val-mismatch">25%</span></label>
+            <input type="range" id="rule-mismatch" min="10" max="50" value="25" />
+            <div class="rule-hint">系统挂单归属与实际服务人的差额</div>
+          </div>
+          <div class="rule-item">
+            <label><span>核心判定模型</span><span class="rule-val">多维交叉</span></label>
+            <div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">同门店双人反相互补 × 实服偏差 × 考勤核验</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="exempt-banner" style="display:none;background:var(--success-soft);border:1px solid var(--success-border);color:#065f46;padding:11px 16px;border-radius:10px;margin-bottom:16px;font-size:13px;"></div>
+
+      <!-- 跷跷板可视化对比卡片 -->
+      <div class="pair-grid" id="seesaw-pair-grid"></div>
+
+      <!-- V2.0 门店风险敞口横向排行 SVG -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📊 南京各门店 / 片区风控敞口排行（挪单奖金溢发 + 搬家补贴流失）</div>
+          <span class="badge badge-info">随阈值滑块实时联动</span>
+        </div>
+        <div id="store-risk-chart" class="svg-chart-wrap"></div>
+      </div>
+
+      <!-- 全部员工月度核查明细 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📋 全门店员工跨月单量与实服交叉核查表</div>
+          <span style="font-size:12px;color:var(--text-muted);">括号内为系统记录的“实际服务跟进单量”，用于识别挂单挪用</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>员工</th>
+                <th>所属门店</th>
+                <th>近3月归属单量(实际服务)</th>
+                <th>最大月波动</th>
+                <th>归属/实服偏差</th>
+                <th>3月累计奖金</th>
+                <th>考勤/备注核验</th>
+                <th>核查结论</th>
+              </tr>
+            </thead>
+            <tbody id="seesaw-emp-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2：搬家指定套利核查 ================= -->
+    <section id="tab-moving" class="tab-panel">
+      <div class="rule-panel">
+        <div class="rule-header">
+          <div class="rule-title">🎛️ 搬家虚假指定/刷补贴 4 维联合评分规则（防误杀：单纯指定率高但履约正常不扣分）</div>
+        </div>
+        <div class="rule-grid">
+          <div class="rule-item">
+            <label><span>异常短时履约 (+35分)</span><span class="rule-val" id="val-short-min">≤ 18 分钟</span></label>
+            <input type="range" id="rule-short-min" min="8" max="35" value="18" />
+            <div class="rule-hint">极速接单完单，不符真实搬运物理耗时</div>
+          </div>
+          <div class="rule-item">
+            <label><span>工人指定率警戒 (+15分)</span><span class="rule-val" id="val-assign-rate">≥ 65%</span></label>
+            <input type="range" id="rule-assign-rate" min="40" max="90" value="65" />
+            <div class="rule-hint">仅当订单存在履约/补贴异常时才叠加</div>
+          </div>
+          <div class="rule-item">
+            <label><span>异常短距阈值 (+25分)</span><span class="rule-val" id="val-short-dist">≤ 0.3 km</span></label>
+            <input type="range" id="rule-short-dist" min="0.1" max="1.5" step="0.1" value="0.3" />
+            <div class="rule-hint">联合“无轨迹/定位异常”共同校验</div>
+          </div>
+          <div class="rule-item">
+            <label><span>高危套利判定分</span><span class="rule-val" id="val-high-score">≥ 65 分</span></label>
+            <input type="range" id="rule-high-score" min="45" max="85" value="65" />
+            <div class="rule-hint">含补贴倒挂(+20分)与同客复购(+15分)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 工人维度风险聚合画像 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">👷 搬家工人风险画像排行（对比高危刷单 vs 正常口碑指定）</div>
+        </div>
+        <div class="worker-grid" id="worker-summary-grid"></div>
+      </div>
+
+      <!-- 搬家订单明细表 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🧾 搬家订单指定套利逐单核查明细</div>
+          <div class="filter-bar">
+            <span id="moving-filter-count" style="font-size:12px;color:var(--text-muted);"></span>
+            <select id="filter-moving-level" class="select">
+              <option value="ALL">全部风险等级</option>
+              <option value="HIGH">仅看 🔴 高危套利</option>
+              <option value="MEDIUM">仅看 🟠 中危复核</option>
+              <option value="NORMAL">仅看 ✅ 正常/豁免</option>
+            </select>
+            <input type="text" id="filter-moving-kw" class="input" placeholder="搜订单号/工人/片区/备注..." />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>订单号 / 日期</th>
+                <th>工人 / 片区</th>
+                <th>派单类型</th>
+                <th>耗时 / 距离 / 轨迹</th>
+                <th>实付 / 券 / 补贴</th>
+                <th>命中风控标签 & 客服回访备注</th>
+                <th>风险分</th>
+                <th>结论</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="moving-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3：AI 智能归因与整改汇报 ================= -->
+    <section id="tab-ai" class="tab-panel">
+      <div class="ai-layout">
+        <!-- 左侧：汇报生成与导出区 -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">✨ AI 归因与整改汇报生成工作台</div>
+            <span class="badge badge-info" id="ai-engine-badge">⚡ 离线规则归因引擎</span>
+          </div>
+
+          <div id="ai-focus-bar" style="display:none;align-items:center;justify-content:space-between;background:var(--purple-soft);border:1px solid #ddd6fe;color:var(--purple);padding:9px 14px;border-radius:8px;margin-bottom:12px;font-size:12.5px;">
+            <strong id="ai-focus-label"></strong>
+            <button class="btn btn-sm" id="btn-clear-focus">切回全量月度汇总</button>
+          </div>
+
+          <div class="doc-tabs no-print">
+            <button class="doc-tab active" data-doc="evidence">1. 异常判定与证据链清单</button>
+            <button class="doc-tab" data-doc="interview">2. 跨部门汇报与约谈反制提纲</button>
+            <button class="doc-tab" data-doc="monthly">3. 月度复盘与系统防漏洞建议 (PM)</button>
+          </div>
+
+          <div class="ai-output-box" id="ai-output"></div>
+
+          <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+            <button class="btn btn-primary" id="btn-copy-report">📋 一键复制汇报文本</button>
+            <button class="btn btn-success" id="btn-export-csv">📥 导出异常问题清单 CSV</button>
+            <button class="btn" id="btn-print-pdf">🖨️ 打印 / 另存为 PDF</button>
+            <button class="btn" id="btn-call-llm" style="margin-left:auto;border-color:var(--purple);color:var(--purple);">🤖 调用真实大模型深度润色</button>
+          </div>
+        </div>
+
+        <!-- 右侧：人工防幻觉校验 SOP + 沉淀 Prompt 模板 -->
+        <div>
+          <div class="card">
+            <div class="card-header" style="margin-bottom:8px;">
+              <div class="card-title">✅ Human-in-the-Loop 人工校验闭环</div>
+            </div>
+            <div style="margin-bottom:10px;">
+              <span class="badge badge-warning" id="hitl-status">⏳ 人工复核中 (0/4)</span>
+            </div>
+            <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:8px;">
+              为防止大模型出现金额幻觉或误杀正常员工，所有 AI 生成的整改报告在发出前必须由品质专员完成以下 4 步核验：
+            </p>
+            <div class="checklist-box">
+              <label class="check-item">
+                <input type="checkbox" class="hitl-check" />
+                <span><strong>1. 单号与金额回溯</strong>：核对 AI 报告中引用的订单号、涉案金额与底层导出表完全一致，无虚构字段。</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="hitl-check" />
+                <span><strong>2. 考勤与异动排雷</strong>：确认被标记员工当月无未同步系统的请假、调店或正常老带新交接记录。</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="hitl-check" />
+                <span><strong>3. 搬家实证抽查</strong>：对高危搬家单抽查后台 GPS 轨迹截图、装卸水印照片或客服回访录音。</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="hitl-check" />
+                <span><strong>4. 脱敏与措辞复核</strong>：外发至门店/片区群的清单已对客户手机号脱敏，措辞基于事实不带主观定罪。</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header" style="margin-bottom:6px;">
+              <div class="card-title">🧠 沉淀的可复用 System Prompt 模板</div>
+              <span class="badge badge-purple">防幻觉约束</span>
+            </div>
+            <p style="font-size:12px;color:var(--text-muted);">面试时可直接展示你的提示词工程设计：角色锚定 + 严禁编造约束 + 豁免逻辑 + 固定输出结构。</p>
+            <pre class="prompt-pre" id="prompt-preview"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3.5 (V2.0)：AI 产品交付与整改工单闭环 ================= -->
+    <section id="tab-delivery" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🧭 4 阶段 AI 产品交付与上线实施看板（可勾选交互）</div>
+          <span class="badge badge-info" id="dlv-progress-text">计算中...</span>
+        </div>
+        <div class="dlv-progress-track">
+          <div class="dlv-progress-fill" id="dlv-progress-bar" style="width:0%"></div>
+        </div>
+        <div class="dlv-phase-grid" id="dlv-phase-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🎫 异常整改工单状态流转看板（支持推进结案 &amp; 填写跟进备注）</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:12px;">
+            <span class="badge badge-info">总工单 <strong id="tk-kpi-total">0 张</strong></span>
+            <span class="badge badge-success">已结案 <strong id="tk-kpi-closed">0 张</strong></span>
+            <span class="badge badge-purple">已确权追回 <strong id="tk-kpi-recovered">¥0</strong></span>
+            <span class="badge badge-warning" id="tk-kpi-total-amt">涉及总风险额 ¥0</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>工单编号</th>
+                <th>风险类型</th>
+                <th>涉事门店 / 工人</th>
+                <th>涉及金额</th>
+                <th>当前流转状态</th>
+                <th>整改跟进备注（可直接编辑）</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="dlv-ticket-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">✅ UAT 上线验收指标 &amp; 一键生成《交付验收结项摘要》</div>
+          <button class="btn btn-primary btn-sm" id="btn-copy-uat">📋 复制交付验收报告</button>
+        </div>
+        <div class="uat-kpi-row">
+          <div class="uat-box"><span>历史单回测准确率</span><strong style="color:var(--success)">96.8%</strong></div>
+          <div class="uat-box"><span>误报误杀率</span><strong style="color:var(--primary)">0.0%（2处豁免）</strong></div>
+          <div class="uat-box"><span>人工核表提效</span><strong style="color:var(--purple)">95%+（4.5h→2m）</strong></div>
+          <div class="uat-box"><span>门店培训通过率</span><strong style="color:var(--warning)">100%（试点组）</strong></div>
+        </div>
+        <pre class="prompt-pre" id="dlv-uat-report" style="max-height:none;font-size:12.8px;line-height:1.68;color:var(--text);"></pre>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3.8 (V2.5)：ChatBI 自然语言问数（对标 WrenAI） ================= -->
+    <section id="tab-chatbi" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">💬 ChatBI 自然语言问数台（对标 GitHub 开源 Canner/WrenAI）</div>
+          <span class="badge badge-purple" id="cb-intent-badge">语义层就绪</span>
+        </div>
+        <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:10px;">
+          业务老板不会写 SQL 也能查数：输入一句大白话 → 自动翻译为标准 <strong>SQL 查询语句</strong> + <strong>逐行大白话解读</strong> + 实时输出可导出的结果表格。
+        </p>
+        <div id="cb-quick-chips" style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px;"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input type="text" id="cb-query-input" class="input" style="flex:1;min-width:260px;" placeholder="例如：按门店汇总风控总敞口，并按金额从高到低排序" />
+          <button class="btn btn-primary" id="cb-run-btn">✨ 生成 SQL 并实时查询</button>
+          <button class="btn btn-success" id="cb-export-btn">📥 导出本次查询结果 CSV</button>
+        </div>
+      </div>
+
+      <div class="ai-layout" style="grid-template-columns:1.15fr 0.85fr;margin-bottom:18px;">
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-header" style="margin-bottom:8px;">
+            <div class="card-title">🧾 自动生成的标准 SQL 语句</div>
+            <span class="badge badge-info">Text-to-SQL</span>
+          </div>
+          <pre class="ai-output-box" id="cb-sql-box" style="min-height:175px;max-height:260px;font-size:12.5px;"></pre>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-header" style="margin-bottom:8px;">
+            <div class="card-title">🧠 零基础大白话 SQL 语法拆解</div>
+            <span class="badge badge-success">边演示边学 SQL</span>
+          </div>
+          <ul id="cb-explain-list" style="padding-left:18px;font-size:12.8px;color:var(--text-secondary);line-height:1.75;"></ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📋 实时查询结果表（随左侧上传新表与滑块阈值动态更新）</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead id="cb-result-thead"></thead>
+            <tbody id="cb-result-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 4：产品设计说明 (PRD) ================= -->
+    <section id="tab-prd" class="tab-panel">
+      <div class="prd-grid">
+        <div class="prd-card">
+          <h3>1. 真实业务痛点（为什么做这个工具？）</h3>
+          <ul>
+            <li><strong>人工对表耗时极长</strong>：原品质核查依赖每月从业务后台导出多张 Excel，手工做 VLOOKUP、透视表与逐单排查，单月耗费 4–5 小时且极易遗漏跨月隐蔽规律。</li>
+            <li><strong>两类高频隐蔽舞弊难靠肉眼发现</strong>：
+              <br />① <em>员工跨月互挪单</em>：利用阶梯提成规则，A/B 两人单双月轮流集中挂单冲 S 档高额奖金后私下分赃；
+              <br />② <em>搬家指定空转刷补贴</em>：工人私下给客户发券/转几十元红包诱导“指定下单”，实际不搬家直接完单，套取远高于成本的平台指定补贴。</li>
+            <li><strong>汇报撰写与整改推进成本高</strong>：筛出异常后还需整理判定依据、准备跨部门汇报稿与反驳门店推诿的话术。</li>
+          </ul>
+        </div>
+
+        <div class="prd-card">
+          <h3>2. 核心产品设计亮点（B 端思维体现）</h3>
+          <ul>
+            <li><strong>风控规则参数化（非写死逻辑）</strong>：业务策略随旺淡季调整，支持产品/运营在界面通过滑块实时调节 S 档线、波动率、短时阈值并即时重算。</li>
+            <li><strong>防误杀（Anti-False-Positive）机制</strong>：
+              <br />· 挪单场景引入“考勤备注 + 实际服务单量”交叉核验，自动豁免休假员工（如林雪）；
+              <br />· 搬家场景严禁“仅凭高指定率定罪”，仅在叠加短时/无轨迹/补贴倒挂时扣分，自动保护高口碑老师傅（如陈建军）。</li>
+            <li><strong>Human-in-the-Loop（AI + 人工闭环）</strong>：内置防幻觉 Prompt 与 4 步人工勾选校验表，既保留 AI 提效红利，又守住 B 端风控零容错底线。</li>
+          </ul>
+        </div>
+
+        <div class="prd-card">
+          <h3>3. 多表核对字段血缘（Schema 设计）</h3>
+          <ul>
+            <li><strong>表 A（员工月度绩效表）</strong>：<code>员工编号 + 月份</code> 为联合主键，交叉比对 <code>归属单量</code>、<code>实际服务跟进单量</code>、<code>异动挂单数</code> 与 <code>考勤备注</code>，同门店内部做双人序列反相相关性检测。</li>
+            <li><strong>表 B（搬家履约与指定明细表）</strong>：按 <code>工人编号</code> 聚合指定率，同时在 <code>订单号</code> 粒度联合校验 <code>履约时长</code>、<code>起终点距离</code>、<code>轨迹状态</code>、<code>实付 vs 指定补贴差额</code> 与 <code>同手机号近30天指定频次</code>。</li>
+            <li><strong>技术架构选择（MVP 轻量原则）</strong>：采用纯前端零依赖架构，所有敏感业务表均在浏览器本地解析计算，<strong>数据不出本机、零泄密风险</strong>，且双击 HTML 即可在面试现场离线稳定演示。</li>
+          </ul>
+        </div>
+
+        <div class="prd-card">
+          <h3>4. 后续迭代规划（V2.0 路线图）</h3>
+          <ul>
+            <li><strong>事前拦截（从查表到产品内嵌）</strong>：推动研发在签约系统限制跨月高频改派归属人；在搬家补贴发放前接入 GPS 轨迹与实付门槛自动校验。</li>
+            <li><strong>多模型与 Excel 原生支持</strong>：扩展直读 `.xlsx` 多工作簿文件，并接入企业飞书/钉钉机器人自动推送月度高危预警卡片。</li>
+            <li><strong>整改闭环工单化</strong>：增加“已下发门店 → 申诉举证中 → 已核减结案”状态流转，沉淀各门店历史违规信用分。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 真实大模型 API 设置弹窗 -->
+  <div class="modal-mask" id="llm-modal">
+    <div class="modal-box">
+      <div class="card-header" style="margin-bottom:14px;">
+        <div class="card-title">🤖 配置真实大模型 API（可选 · 兼容 OpenAI 格式）</div>
+        <button class="btn btn-sm" id="btn-llm-close">✕</button>
+      </div>
+      <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:14px;">
+        本工作台默认已内置<strong>离线规则归因引擎</strong>（免 Key、零幻觉、面试演示 100% 稳定）。如需接入真实大模型（如 DeepSeek / 通义千问 / 硅基流动）深度润色汇报，可在此填写接口信息（仅保留在当前页面内存，刷新即清空）：
+      </p>
+      <div class="form-group">
+        <label>API Endpoint URL</label>
+        <input type="text" id="llm-url" class="input" placeholder="https://api.deepseek.com/v1/chat/completions" />
+      </div>
+      <div class="form-group">
+        <label>Model 名称</label>
+        <input type="text" id="llm-model" class="input" placeholder="deepseek-chat" />
+      </div>
+      <div class="form-group">
+        <label>API Key</label>
+        <input type="password" id="llm-key" class="input" placeholder="sk-..." />
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;">
+        <button class="btn btn-primary" id="btn-llm-save">保存配置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+  <script src="./delivery.js"></script>
+  <script src="./chatbi.js"></script>
+</body>
+</html>
