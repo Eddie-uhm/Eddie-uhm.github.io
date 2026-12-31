@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>签单罗盘 · ToB 售前定制 POC 与 ROI 测算工作台 (MVP)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">签单</div>
+      <div>
+        <h1>
+          签单罗盘 · ToB 售前定制 POC 与 ROI 测算工作台
+          <span class="badge-ver">V1.0 纯前端 MVP</span>
+        </h1>
+        <div class="brand-sub">3 大行业预设 · 实时回本曲线测算 · 5 大异议反杀话术库 · 一键生成客户专属立项书</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-ghost-dark" id="btn-reset">↺ 重置默认参数</button>
+      <button class="btn btn-primary" id="btn-goto-proposal">📄 生成客户 1 页纸立项书</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- 左侧：客户调研与参数配置台 -->
+    <aside class="sidebar">
+      <div class="sec-title">
+        <span>1. 客户信息与行业模板</span>
+        <span class="pill pill-blue">实时联动</span>
+      </div>
+
+      <label class="field-label" for="input-client">客户企业名称（同步至抬头与立项书）</label>
+      <input type="text" id="input-client" class="text-input" placeholder="输入客户公司名，如：南京某连锁公寓" />
+
+      <div class="preset-list" id="preset-list"></div>
+
+      <div class="divider"></div>
+
+      <div class="sec-title">
+        <span>2. 客户现场痛点参数调研</span>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-top">
+          <span>参与核查 / 对账人员数</span>
+          <span class="slider-val" id="val-staff">6 人</span>
+        </div>
+        <input type="range" id="sl-staff" min="1" max="50" value="6" />
+        <div class="slider-hint">品质/财务/运营/资料员合计人数</div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-top">
+          <span>单人每月手工耗时</span>
+          <span class="slider-val" id="val-hours">28 h/月</span>
+        </div>
+        <input type="range" id="sl-hours" min="4" max="120" value="28" />
+        <div class="slider-hint">拉表、VLOOKUP、逐单核查与写汇报时间</div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-top">
+          <span>企业综合人力时薪</span>
+          <span class="slider-val" id="val-cost">¥85/h</span>
+        </div>
+        <input type="range" id="sl-cost" min="40" max="250" step="5" value="85" />
+        <div class="slider-hint">含五险一金与管理成本分摊</div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-top">
+          <span>月均错漏 / 舞弊风险敞口</span>
+          <span class="slider-val" id="val-risk">¥4.5 万/月</span>
+        </div>
+        <input type="range" id="sl-risk" min="5000" max="250000" step="5000" value="45000" />
+        <div class="slider-hint">绩效溢发、虚假补贴、重复结算或漏索赔</div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-top">
+          <span>上线方案预期保守挽损率</span>
+          <span class="slider-val" id="val-rate">65%</span>
+        </div>
+        <input type="range" id="sl-rate" min="20" max="90" step="5" value="65" />
+        <div class="slider-hint">给老板汇报时建议取 55%–70% 留足余地</div>
+      </div>
+
+      <div class="slider-group" style="margin-bottom:4px;">
+        <div class="slider-top">
+          <span>首年订阅 + 实施总报价</span>
+          <span class="slider-val" id="val-quote">¥12 万/年</span>
+        </div>
+        <input type="range" id="sl-quote" min="3" max="80" step="1" value="12" />
+        <div class="slider-hint">拖动报价实时观察盈亏平衡点变化</div>
+      </div>
+    </aside>
+
+    <!-- 右侧：高管价值看板 + 售前武器库 -->
+    <section>
+      <div class="client-banner">
+        <div>
+          <div class="cb-title" id="cb-client">当前定制客户：</div>
+          <div class="cb-sub" id="cb-sub"></div>
+        </div>
+        <span class="pill pill-green" id="cb-badge">测算中</span>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="tab-roi">💰 ROI 与回本测算看板</button>
+        <button class="tab-btn" data-tab="tab-objections">🛡️ 异议反杀话术与 POC 排期</button>
+        <button class="tab-btn" data-tab="tab-proposal">📄 客户专属 1 页纸商业立项书</button>
+      </nav>
+
+      <!-- TAB 1: ROI 看板 -->
+      <div id="tab-roi" class="tab-panel active">
+        <div class="kpi-grid">
+          <div class="kpi-card green">
+            <div class="kpi-label">年度人力提效节省</div>
+            <div class="kpi-value" id="kpi-labor">¥0.0万</div>
+            <div class="kpi-desc" id="kpi-labor-desc"></div>
+          </div>
+          <div class="kpi-card amber">
+            <div class="kpi-label">年度风险止损收益</div>
+            <div class="kpi-value" id="kpi-risk">¥0.0万</div>
+            <div class="kpi-desc" id="kpi-risk-desc"></div>
+          </div>
+          <div class="kpi-card purple">
+            <div class="kpi-label">首年投资回报率 (ROI)</div>
+            <div class="kpi-value" id="kpi-roi">0%</div>
+            <div class="kpi-desc" id="kpi-roi-desc"></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">预计回本周期</div>
+            <div class="kpi-value" id="kpi-payback">0.0个月</div>
+            <div class="kpi-desc" id="kpi-payback-desc"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📈 12 个月累计投入 vs 累计收益交叉回本曲线</div>
+            <span class="pill pill-blue">拖动左侧滑块实时重绘</span>
+          </div>
+          <div class="chart-box" id="payback-svg-wrap"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">⚖️ 上线前（手工现状） vs 上线后（数字化方案）业务价值对比</div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:20%;">评估维度</th>
+                <th style="width:40%;">手工现状（As-Is）</th>
+                <th style="width:40%;">方案上线后（To-Be）</th>
+              </tr>
+            </thead>
+            <tbody id="compare-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: 异议反杀话术库 + POC 排期 -->
+      <div id="tab-objections" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🛡️ ToB 售前最高频 5 大客户拒绝理由 · 数据反制话术库</div>
+            <span class="pill pill-amber">自动嵌入当前 ROI 测算数字</span>
+          </div>
+          <div class="obj-list" id="obj-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🗓️ 低风险 4 周极速 POC（概念验证）落地路线图</div>
+            <span class="pill pill-green">从“看 PPT”到“跑真数据签合同”</span>
+          </div>
+          <div class="poc-grid" id="poc-grid"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: 1 页纸商业立项书 -->
+      <div id="tab-proposal" class="tab-panel">
+        <div class="card">
+          <div class="card-header no-print">
+            <div class="card-title">📄 客户专属 1 页纸《商业价值测算与 POC 提案》</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary" id="btn-copy-proposal">📋 一键复制提案全文</button>
+              <button class="btn btn-success" id="btn-print-proposal">🖨️ 打印 / 另存为 PDF</button>
+            </div>
+          </div>
+          <div class="proposal-paper" id="proposal-paper"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
