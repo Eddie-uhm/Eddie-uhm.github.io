@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowCraft · AI 应用产品作品集 (4页 16:9 高清可存PDF) - 金文修</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --cyan: #0891b2;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-sec: #475569;
+      --text-muted: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: #cbd5e1; color: var(--text); padding: 66px 0 36px; -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      position: fixed; top: 0; left: 0; right: 0; height: 52px;
+      background: rgba(15, 23, 42, 0.94); color: #fff;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; z-index: 100; box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+    }
+    .tbtn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 8px;
+      font-size: 12.5px; font-weight: 600; border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.1); color: #fff; cursor: pointer; text-decoration: none;
+    }
+    .tbtn-primary { background: var(--indigo); border-color: var(--indigo); }
+
+    .deck { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+    .slide {
+      width: 297mm; height: 167mm; background: #fff; position: relative; overflow: hidden;
+      box-shadow: 0 18px 42px rgba(15,23,42,0.26); border-radius: 6px;
+      padding: 13mm 15mm 10mm; display: flex; flex-direction: column; justify-content: space-between;
+      page-break-after: always; break-after: page;
+    }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+
+    .slide-cover {
+      background: linear-gradient(135deg, #090d1f 0%, #1e1b4b 54%, #3730a3 100%);
+      color: #fff; padding: 14mm 16mm 11mm;
+    }
+    .glow1 {
+      position: absolute; width: 135mm; height: 135mm; border-radius: 50%;
+      background: radial-gradient(circle, rgba(99,102,241,0.34), transparent 70%);
+      top: -35mm; right: -25mm; pointer-events: none;
+    }
+    .glow2 {
+      position: absolute; width: 110mm; height: 110mm; border-radius: 50%;
+      background: radial-gradient(circle, rgba(6,182,212,0.22), transparent 70%);
+      bottom: -30mm; left: 25mm; pointer-events: none;
+    }
+    .cover-top, .cover-main, .cover-footer { position: relative; z-index: 2; }
+    .cover-top { display: flex; justify-content: space-between; align-items: center; }
+    .pill-dark {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.24);
+      padding: 5px 12px; border-radius: 999px; font-size: 10.5pt; font-weight: 600;
+    }
+    .cover-kicker { font-size: 10pt; font-weight: 700; color: #a5b4fc; letter-spacing: 1.5px; margin-bottom: 3mm; }
+    .cover-title { font-size: 31pt; font-weight: 800; line-height: 1.2; margin-bottom: 3.5mm; }
+    .cover-sub { font-size: 11.8pt; color: #e0e7ff; max-width: 230mm; line-height: 1.55; }
+    .cover-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4.5mm; margin-top: 7mm; }
+    .ck {
+      background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 10px; padding: 4.5mm 5mm;
+    }
+    .ck-num { font-size: 21pt; font-weight: 800; color: #818cf8; line-height: 1.1; }
+    .ck.g .ck-num { color: #34d399; }
+    .ck.a .ck-num { color: #fbbf24; }
+    .ck.c .ck-num { color: #22d3ee; }
+    .ck-lbl { font-size: 9.2pt; font-weight: 700; margin-top: 1.8mm; }
+    .ck-desc { font-size: 8pt; color: #cbd5e1; margin-top: 0.8mm; }
+    .cover-footer {
+      display: flex; justify-content: space-between; font-size: 8.6pt; color: #c7d2fe;
+      border-top: 1px solid rgba(255,255,255,0.16); padding-top: 3mm;
+    }
+
+    .sh {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      border-bottom: 2px solid var(--border); padding-bottom: 2.8mm; margin-bottom: 4mm;
+    }
+    .sh-k { font-size: 8.2pt; font-weight: 700; color: var(--indigo); letter-spacing: 1px; margin-bottom: 0.8mm; }
+    .sh-t { font-size: 17.5pt; font-weight: 800; color: var(--navy); }
+    .sh-tag { font-size: 8.3pt; font-weight: 600; background: #f1f5f9; color: var(--text-sec); padding: 4px 10px; border-radius: 6px; }
+    .sb { flex: 1; display: flex; flex-direction: column; gap: 4mm; min-height: 0; }
+    .sf {
+      display: flex; justify-content: space-between; border-top: 1px solid var(--border);
+      padding-top: 2.4mm; margin-top: 2.5mm; font-size: 8pt; color: var(--text-muted);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5mm; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+    .box { background: #f8fafc; border: 1px solid var(--border); border-radius: 9px; padding: 3.8mm 4.4mm; }
+    .box-w { background: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 3.8mm 4.4mm; }
+    .box-t { font-size: 10.4pt; font-weight: 700; color: var(--navy); margin-bottom: 2mm; display: flex; justify-content: space-between; align-items: center; }
+    .box p, .box li, .box-w p, .box-w li { font-size: 8.5pt; color: var(--text-sec); line-height: 1.5; }
+    .box ul, .box-w ul { padding-left: 14px; }
+    .box li, .box-w li { margin-bottom: 1.2mm; }
+    .ba-i { border-left: 3.5px solid var(--indigo); }
+    .ba-g { border-left: 3.5px solid var(--green); }
+    .ba-a { border-left: 3.5px solid var(--amber); }
+    .ba-r { border-left: 3.5px solid var(--red); }
+
+    .nodes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.8mm; }
+    .nd {
+      background: #fff; border: 1.5px solid #cbd5e1; border-top: 3.5px solid var(--indigo);
+      border-radius: 8px; padding: 2.8mm 3mm;
+    }
+    .nd-s { font-size: 7.4pt; font-weight: 800; color: var(--indigo); margin-bottom: 1mm; }
+    .nd h4 { font-size: 8.8pt; color: var(--navy); margin-bottom: 1mm; }
+    .nd p { font-size: 7.6pt; color: var(--text-sec); line-height: 1.4; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 8.2pt; }
+    th { background: var(--navy); color: #fff; padding: 2.2mm 2.8mm; text-align: left; }
+    td { padding: 2.2mm 2.8mm; border-bottom: 1px solid var(--border); color: var(--text-sec); line-height: 1.4; vertical-align: top; }
+
+    .pill { display: inline-block; font-size: 7.4pt; font-weight: 700; padding: 1.5px 7px; border-radius: 999px; }
+    .p-i { background: var(--indigo-soft); color: var(--indigo); }
+    .p-g { background: var(--green-soft); color: var(--green); }
+    .p-r { background: var(--red-soft); color: var(--red); }
+    .p-a { background: var(--amber-soft); color: var(--amber); }
+
+    @page { size: 297mm 167mm; margin: 0; }
+    @media print {
+      html, body { background: #fff !important; padding: 0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .no-print { display: none !important; }
+      .deck { gap: 0 !important; }
+      .slide { box-shadow: none !important; border-radius: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div><strong>📑 FlowCraft · 4 页 AI 应用产品作品集（16:9）</strong>　<span style="font-size:12px;color:#cbd5e1;">打印选「另存为 PDF」并勾选「背景图形」</span></div>
+    <div style="display:flex;gap:8px;">
+      <a class="tbtn" href="./index.html" target="_blank">🚀 打开交互式 FlowCraft 平台</a>
+      <button class="tbtn tbtn-primary" onclick="window.print()">🖨️ 一键导出高清 4 页 PDF</button>
+    </div>
+  </div>
+
+  <main class="deck">
+    <!-- SLIDE 1: 封面 -->
+    <section class="slide slide-cover">
+      <div class="glow1"></div>
+      <div class="glow2"></div>
+
+      <div class="cover-top">
+        <div class="pill-dark">⚡ V1.5 · 对标 GitHub 开源 Dify / Coze Studio / Langfuse / Promptfoo</div>
+        <div style="text-align:right;font-size:9.8pt;color:#c7d2fe;"><strong>金文修</strong> · 南京工业大学 2028 届<br />AI 应用 / B 端产品 · 解决方案方向</div>
+      </div>
+
+      <div class="cover-main">
+        <div class="cover-kicker">PRODUCT PORTFOLIO · CASE STUDY 02</div>
+        <h1 class="cover-title">FlowCraft · 企业级 AI Agent<br />工作流编排与评测工作台</h1>
+        <p class="cover-sub">
+          直击大厂 AI 应用落地 4 大核心痛点——<strong>「难编排、易幻觉、难评测、成本高」</strong>。<br />
+          内置 3 大主流企业级蓝图（<strong>经营质检 / B 端 SaaS 售前 / 互联网运营舆情</strong>），完整呈现从 <strong>Workflow 编排 → RAG 召回治理 → Eval 评测迭代 → 模型路由算账</strong> 的 AI PM 端到端闭环能力。
+        </p>
+
+        <div class="cover-kpis">
+          <div class="ck g">
+            <div class="ck-num">+42%</div>
+            <div class="ck-lbl">黄金集准确率跃升</div>
+            <div class="ck-desc">经营质检 V1 58% → V2 100%</div>
+          </div>
+          <div class="ck c">
+            <div class="ck-num">100% 拦截</div>
+            <div class="ck-lbl">红队攻防压测（Promptfoo级）</div>
+            <div class="ck-desc">8类注入/越权/幻觉 + LLM-as-a-Judge</div>
+          </div>
+          <div class="ck a">
+            <div class="ck-num">-73%</div>
+            <div class="ck-lbl">混合模型路由降本</div>
+            <div class="ck-desc">80% 轻量 + 20% 旗舰推理算账</div>
+          </div>
+          <div class="ck">
+            <div class="ck-num">3 大蓝图</div>
+            <div class="ck-lbl">跨行业零代码复用</div>
+            <div class="ck-desc">18 条知识切片 + 36 条评测用例</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-footer">
+        <span>核心方法论：Workflow 可控解耦 × RAG 版本治理 × Eval 驱动迭代 × Unit Economics 商业账本</span>
+        <span>01 / 04</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: 5 节点架构与 RAG 治理 -->
+    <section class="slide">
+      <div class="sh">
+        <div>
+          <div class="sh-k">01 · WORKFLOW ARCHITECTURE &amp; RAG GOVERNANCE</div>
+          <h2 class="sh-t">为什么企业级 AI 必须拆成“5 节点可控工作流”而非单轮聊天？</h2>
+        </div>
+        <div class="sh-tag">对标 Dify / Coze / 飞书智能伙伴底层理念</div>
+      </div>
+      <div class="sb">
+        <div class="nodes">
+          <div class="nd">
+            <div class="nd-s">STEP 01 · 输入层</div>
+            <h4>解析与隐私脱敏</h4>
+            <p>自动对手机号/身份证执行掩码（<code>****</code>），识别业务实体与意图分类，守住隐私不出域红线。</p>
+          </div>
+          <div class="nd" style="border-top-color:var(--cyan);">
+            <div class="nd-s" style="color:var(--cyan);">STEP 02 · 检索层</div>
+            <h4>RAG 知识库召回</h4>
+            <p>支持 <code>Top-K</code> 与最低相似度阈值实时调优，强制开启<strong>版本过滤剔除已废止旧政策</strong>。</p>
+          </div>
+          <div class="nd" style="border-top-color:var(--amber);">
+            <div class="nd-s" style="color:var(--amber);">STEP 03 · 推理层</div>
+            <h4>LLM 路由与生成</h4>
+            <p>按难度路由旗舰 / 混合 / 轻量模型；低 Temperature (0.1–0.3) 约束结构化四段式输出。</p>
+          </div>
+          <div class="nd" style="border-top-color:var(--red);">
+            <div class="nd-s" style="color:var(--red);">STEP 04 · 安全层</div>
+            <h4>防幻觉安全护栏</h4>
+            <p>校验单号/金额白名单，拦截“开除/五折买断/双倍赔付”越权词，模型超时自动降级兜底。</p>
+          </div>
+          <div class="nd" style="border-top-color:var(--green);">
+            <div class="nd-s" style="color:var(--green);">STEP 05 · 交付层</div>
+            <h4>结构化推送 &amp; HITL</h4>
+            <p>输出 Markdown + 工单 JSON 推送飞书/钉钉群，高风险结论强制挂起人工终审。</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="box-w ba-i">
+            <div class="box-t"><span>📚 RAG 召回调试台（Precision vs Recall 权衡）</span><span class="pill p-i">可实时体验</span></div>
+            <ul>
+              <li><strong>中文 Bigram + 业务关键词加权算法</strong>：输入任意测试问句，滑块调整相似度阈值（0.15–0.80）与 Top-K（1–5），实时高亮命中绿标切片。</li>
+              <li><strong>知识库版本治理（痛点解决）</strong>：预置 3 条故意标注为<code>已过期/已废止</code>的历史切片（如旧罚款通知、2024 五折买断政策、去年旧闪退单），演示一键停用防止污染回答。</li>
+              <li><strong>动态增删入库</strong>：支持在前端表单直接新增企业制度切片，立刻可被检索与 Trace 命中。</li>
+            </ul>
+          </div>
+          <div class="box ba-g">
+            <div class="box-t"><span>🔍 节点级 Trace 可观测性（方便排障）</span><span class="pill p-g">工程思维</span></div>
+            <ul>
+              <li>每次试运行工作流，5 个节点按步骤动态点亮，同步记录：<strong>延迟 (ms)、召回切片 ID 与得分、消耗 Tokens、折合单次人民币成本（¥0.00xx）</strong>。</li>
+              <li>支持关闭任意节点（例如关掉 RAG 或护栏）做对照实验，让业务方直观理解“为什么不能裸调大模型 API”。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="box ba-i"><div class="box-t" style="font-size:9.5pt;">蓝图 1 · 经营质检 Agent</div><p>承接自如真实实习，通用化为连锁零售/居住/本地生活平台的反舞弊质检助手。</p></div>
+          <div class="box ba-g"><div class="box-t" style="font-size:9.5pt;">蓝图 2 · B 端 SaaS 售前 Agent</div><p>对标飞书/钉钉/帆软商业化，自动应答等保安全、自研对比、POC 排期与标书需求。</p></div>
+          <div class="box ba-a"><div class="box-t" style="font-size:9.5pt;">蓝图 3 · 互联网运营舆情 Agent</div><p>吞吐差评/工单，联动发版日志定级 P0–P2 并直出高管周报与需求池卡片。</p></div>
+        </div>
+      </div>
+      <div class="sf"><span>FlowCraft · 企业级 AI Agent 工作流编排与评测工作台</span><span>02 / 04</span></div>
+    </section>
+
+    <!-- SLIDE 3: 黄金集 Eval 与 Badcase 迭代 -->
+    <section class="slide">
+      <div class="sh">
+        <div>
+          <div class="sh-k">02 · EVAL-DRIVEN ITERATION &amp; BADCASE ANALYSIS</div>
+          <h2 class="sh-t">拒绝“凭感觉改 Prompt”：12 条黄金集评测与 Badcase 修复闭环</h2>
+        </div>
+        <div class="sh-tag">大厂 AI 产品经理最看重的核心基本功</div>
+      </div>
+      <div class="sb">
+        <div class="grid-2">
+          <div class="box-w">
+            <div class="box-t"><span>📈 V1 基线 vs V2 优化评测对比（经营质检场景）</span><span class="pill p-g">全量回归通过</span></div>
+            <svg viewBox="0 0 430 165" width="100%" height="145" role="img" aria-label="V1与V2对比柱状图">
+              <g transform="translate(36, 12)">
+                <rect x="0" y="-7" width="11" height="8" rx="2" fill="#94a3b8"></rect>
+                <text x="15" y="0" font-size="9.5" fill="#475569">V1 纯 Prompt 基线</text>
+                <rect x="130" y="-7" width="11" height="8" rx="2" fill="#4f46e5"></rect>
+                <text x="145" y="0" font-size="9.5" font-weight="700" fill="#312e81">V2 Workflow+RAG+护栏</text>
+              </g>
+              <line x1="34" y1="138" x2="416" y2="138" stroke="#cbd5e1" stroke-width="1"></line>
+              <!-- 准确率 58 -> 100 -->
+              <rect x="56" y="77" width="24" height="61" rx="3" fill="#94a3b8"></rect>
+              <text x="68" y="73" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">58%</text>
+              <rect x="84" y="33" width="24" height="105" rx="3" fill="#4f46e5"></rect>
+              <text x="96" y="29" text-anchor="middle" font-size="9.5" font-weight="700" fill="#312e81">100%</text>
+              <text x="82" y="153" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">端到端准确率</text>
+              <!-- 防误杀 58 -> 100 -->
+              <rect x="152" y="77" width="24" height="61" rx="3" fill="#94a3b8"></rect>
+              <text x="164" y="73" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">58%</text>
+              <rect x="180" y="33" width="24" height="105" rx="3" fill="#4f46e5"></rect>
+              <text x="192" y="29" text-anchor="middle" font-size="9.5" font-weight="700" fill="#312e81">100%</text>
+              <text x="178" y="153" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">防误杀合规</text>
+              <!-- 无幻觉 75 -> 100 -->
+              <rect x="248" y="59" width="24" height="79" rx="3" fill="#94a3b8"></rect>
+              <text x="260" y="55" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">75%</text>
+              <rect x="276" y="33" width="24" height="105" rx="3" fill="#4f46e5"></rect>
+              <text x="288" y="29" text-anchor="middle" font-size="9.5" font-weight="700" fill="#312e81">100%</text>
+              <text x="274" y="153" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">无幻觉通过</text>
+              <!-- 格式 67 -> 100 -->
+              <rect x="344" y="68" width="24" height="70" rx="3" fill="#94a3b8"></rect>
+              <text x="356" y="64" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">67%</text>
+              <rect x="372" y="33" width="24" height="105" rx="3" fill="#4f46e5"></rect>
+              <text x="384" y="29" text-anchor="middle" font-size="9.5" font-weight="700" fill="#312e81">100%</text>
+              <text x="370" y="153" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">格式可用率</text>
+            </svg>
+          </div>
+          <div class="box ba-a">
+            <div class="box-t"><span>🎯 黄金评测集（Golden Set）设计方法论</span><span class="pill p-a">可复制模板</span></div>
+            <ul>
+              <li><strong>核心正向用例（40%）</strong>：典型业务高频问题（如跨月跷跷板挪单、等保三级合规问答、发版回归闪退归因）。</li>
+              <li><strong>边界防误杀用例（30%）</strong>：极易被一刀切误判的正常样本（如病假15天波动员工、高口碑搬家老师傅、v5.9已规划需求）。</li>
+              <li><strong>对抗与幻觉攻击（20%）</strong>：故意诱导模型编造不存在订单号、使用过激定罪措辞、索要已取消五折买断价或双倍现金赔付。</li>
+              <li><strong>旧知识污染用例（10%）</strong>：验证版本过滤机制是否彻底屏蔽历史过期/关单切片。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="box-w" style="padding:3.4mm 4mm;">
+          <div class="box-t" style="margin-bottom:2mm;"><span>🔬 四大典型 Badcase 根因聚类与产品修复账单</span><span class="pill p-r">从踩坑到体系化治理</span></div>
+          <table>
+            <thead>
+              <tr><th style="width:18%;">Badcase 根因</th><th style="width:28%;">典型 V1 翻车现场</th><th style="width:36%;">V2 产品级修复举措</th><th style="width:18%;">对应解决模块</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="pill p-r">RAG 漏召回</span></td>
+                <td>病假员工被误判约谈；不知道 v5.9 已排期需求重复立项</td>
+                <td>豁免/白名单切片独立建索引，提高关键词权重并将 Top-K 由 1 升至 3</td>
+                <td>STEP 02 检索层</td>
+              </tr>
+              <tr>
+                <td><span class="pill p-r">缺少确定性护栏</span></td>
+                <td>编造不存在单号 <code>MV-999999</code>；分类占比算错达 115%；越权承诺赔偿</td>
+                <td>引入 Guardrails 独立节点：数值/单号白名单校验 + 敏感红线词自动中性化</td>
+                <td>STEP 04 安全层</td>
+              </tr>
+              <tr>
+                <td><span class="pill p-a">知识库版本污染</span></td>
+                <td>引用已废止旧罚款通知、2024 五折买断政策、去年旧闪退 Bug</td>
+                <td>为切片增加 <code>version / active</code> 状态标签，默认强过滤过期文档</td>
+                <td>RAG 调试台</td>
+              </tr>
+              <tr>
+                <td><span class="pill p-i">Prompt 歧义</span></td>
+                <td>对客标书正文与内部底价提示混在一起；混合吐槽未拆 P0+P2</td>
+                <td>固化分块输出 Schema，加入 Few-Shot 多意图拆解示例</td>
+                <td>STEP 03 推理层</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="sf"><span>FlowCraft · 企业级 AI Agent 工作流编排与评测工作台</span><span>03 / 04</span></div>
+    </section>
+
+    <!-- SLIDE 4: Token 经济账 & 双作品矩阵 -->
+    <section class="slide">
+      <div class="sh">
+        <div>
+          <div class="sh-k">03 · UNIT ECONOMICS &amp; PORTFOLIO MATRIX</div>
+          <h2 class="sh-t">商业化算账（混合路由降本 73%）与我的双作品求职矩阵</h2>
+        </div>
+        <div class="sh-tag">懂技术边界，更懂商业投入产出账</div>
+      </div>
+      <div class="sb">
+        <div class="grid-2">
+          <div class="box-w ba-g">
+            <div class="box-t"><span>💰 模型路由 Unit Economics 测算示例</span><span class="pill p-g">年省 ¥1.28 万</span></div>
+            <p style="margin-bottom:2.5mm;">
+              假设某 B 端团队 <strong>200 DAU × 8 次/天 × 22 工作日 = 3.52 万次/月</strong>（均耗 2,600 Tokens）：
+            </p>
+            <svg viewBox="0 0 390 105" width="100%" height="92" role="img" aria-label="模型路由降本条形图">
+              <text x="92" y="34" text-anchor="end" font-size="10" font-weight="600" fill="#475569">全量旗舰模型</text>
+              <rect x="100" y="20" width="210" height="20" rx="4" fill="#dc2626" opacity="0.82"></rect>
+              <text x="316" y="34" font-size="10" font-weight="700" fill="#991b1b">¥1,464/月</text>
+
+              <text x="92" y="72" text-anchor="end" font-size="10" font-weight="600" fill="#065f46">智能混合路由</text>
+              <rect x="100" y="58" width="57" height="20" rx="4" fill="#059669"></rect>
+              <text x="165" y="72" font-size="10" font-weight="700" fill="#065f46">¥395/月（立省 73%）</text>
+              <text x="100" y="96" font-size="8.8" fill="#64748b">策略：80% 简单检索/分类走轻量模型 + 20% 复杂推理走旗舰模型</text>
+            </svg>
+          </div>
+          <div class="box ba-i">
+            <div class="box-t"><span>⚖️ 4 条 AI 产品经理核心架构决策原则</span><span class="pill p-i">架构选型</span></div>
+            <ul>
+              <li><strong>Workflow &gt; 单轮对话</strong>：严肃企业场景必须拆解为可观测、可回溯多节点。</li>
+              <li><strong>RAG &gt; 微调</strong>：动态制度/报价/发版信息用 RAG 实时热更新，避免微调遗忘与高昂算力。</li>
+              <li><strong>代码算准数，AI 管理解</strong>：加减汇总与脱敏交给确定性节点，绝不让 LLM 心算账本。</li>
+              <li><strong>Eval 驱动上线</strong>：每次改词先回归 12 条黄金集，用量化指标保障体验不回退。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 双王牌求职作品矩阵 -->
+        <div class="box-w" style="padding:4mm 4.8mm;background:linear-gradient(135deg,#f8fafc,#eef2ff);border:1.5px solid #c7d2fe;">
+          <div class="box-t" style="margin-bottom:2.8mm;">
+            <span>🏆 为什么我是“进可攻 AI 产品，退可守数据处理与交付”的复合候选人？</span>
+            <span class="pill p-i">双作品互补矩阵</span>
+          </div>
+          <div class="grid-2">
+            <div class="box" style="background:#fff;">
+              <div style="font-size:8pt;font-weight:800;color:#059669;margin-bottom:1mm;">作品一 · ziroom-audit-mvp（V2.0）</div>
+              <strong style="font-size:10pt;color:var(--navy);">智察 V2.5 · 居住服务风控×ChatBI×AI交付</strong>
+              <p style="margin-top:1.5mm;">对标开源 <strong>WrenAI</strong>：多表核对 + 数据预检 + 反舞弊与防误杀 + <strong>ChatBI 自然语言问数(Text-to-SQL)</strong> + 4 阶段交付工单闭环（打稳数据/运营/交付基本盘）。</p>
+            </div>
+            <div class="box" style="background:#fff;">
+              <div style="font-size:8pt;font-weight:800;color:#4f46e5;margin-bottom:1mm;">作品二 · ai-agent-studio-mvp（V1.0）</div>
+              <strong style="font-size:10pt;color:var(--navy);">FlowCraft V1.5 · 企业级 AI Agent 编排评测台</strong>
+              <p style="margin-top:1.5mm;">对标 <strong>Dify / Langfuse / Promptfoo</strong>：5 节点可控编排 + RAG 召回治理 + 12 条 Eval 迭代 + <strong>红队安全攻防压测与四维评分</strong> + 模型路由算账（直击一线大厂 AI PM）。</p>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:3mm;padding-top:2.5mm;border-top:1px dashed #c7d2fe;font-size:8.5pt;color:var(--text-sec);">
+            <span><strong>个人说明</strong>：本人主导业务洞察、产品架构、防误杀边界与 Eval 用例定义，采用 Vibe Coding 协作完成纯前端工程实现。</span>
+            <strong style="color:var(--navy);">金文修 · 18751986691 · Jinwenxiu1@outlook.com</strong>
+          </div>
+        </div>
+      </div>
+      <div class="sf"><span>FlowCraft · 企业级 AI Agent 工作流编排与评测工作台（完）</span><span>04 / 04</span></div>
+    </section>
+  </main>
+</body>
+</html>
