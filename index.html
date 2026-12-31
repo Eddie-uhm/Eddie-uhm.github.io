@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>金文修 Wenxiu Jin · 个人作品集</title>
+  <meta name="description" content="金文修（南京工业大学 2028 届）个人作品集：3 个离线可交互 Web Demo 与阿里巴巴通义千问 QwenPaw 双赛道 6/6 公开作品。" />
+  <meta property="og:title" content="金文修 Wenxiu Jin · 个人作品集" />
+  <meta property="og:description" content="南京工业大学 2028 届 · 南京自如 5 个月数据核查实习 · 3 套离线可交互 Web Demo · 阿里巴巴通义千问 QwenPaw 双赛道 6/6 公开作品。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://eddie-uhm.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-size='26' font-weight='700'%3EJW%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --line: #e2e8f0;
+      --line-strong: #cbd5e1;
+      --accent: #1e40af;
+      --accent-soft: #eff6ff;
+      --ok: #166534;
+      --ok-soft: #f0fdf4;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+
+    /* Nav */
+    header.nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(248, 250, 252, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .brand-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block;
+    }
+    nav.links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13.5px;
+    }
+    nav.links a { color: var(--muted); font-weight: 500; }
+    nav.links a:hover { color: var(--ink); text-decoration: none; }
+    .lang-btn {
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .lang-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      padding: 58px 0 38px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .hero-eyebrow {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4.2vw, 40px);
+      line-height: 1.22;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .hero-lead {
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 720px;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { border-color: var(--ink); text-decoration: none; }
+    .btn-primary {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .btn-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: #bfdbfe;
+    }
+    .btn-accent:hover { background: #dbeafe; text-decoration: none; }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+    .metric { padding: 4px 0; }
+    .metric .num { font-size: 22px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+    .metric .lbl { font-size: 12.5px; color: var(--subtle); margin-top: 2px; }
+
+    /* Sections */
+    section.block { padding: 44px 0; }
+    section.block + section.block { border-top: 1px solid var(--line); }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .sec-head h2 { font-size: 22px; font-weight: 700; color: var(--ink); letter-spacing: -0.2px; }
+    .sec-head p { font-size: 13.5px; color: var(--subtle); max-width: 560px; margin-top: 4px; }
+
+    /* Filter tabs */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .chip {
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--ink); color: var(--ink); }
+    .chip.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    /* Grids & Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .card:hover {
+      border-color: var(--line-strong);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+      font-size: 11.5px;
+    }
+    .badge {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: var(--muted);
+      border: 1px solid var(--line);
+    }
+    .badge-blue { background: var(--accent-soft); color: var(--accent); border-color: #dbeafe; }
+    .badge-ok { background: var(--ok-soft); color: var(--ok); border-color: #bbf7d0; }
+    .card h3 { font-size: 16.5px; font-weight: 700; color: var(--ink); margin-bottom: 8px; line-height: 1.35; }
+    .card p { font-size: 13.5px; color: var(--muted); line-height: 1.62; margin-bottom: 14px; }
+    .card-stats {
+      font-size: 12.5px;
+      color: var(--ink);
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 7px 10px;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+    .card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 600;
+      align-items: center;
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .link-btn:hover { text-decoration: underline; }
+    .hidden { display: none !important; }
+
+    /* Framed demo previews */
+    .demo-frame {
+      margin: -20px -20px 14px -20px;
+      border-bottom: 1px solid var(--line);
+      border-radius: var(--radius) var(--radius) 0 0;
+      overflow: hidden;
+      background: #f1f5f9;
+      cursor: pointer;
+    }
+    .demo-frame-bar {
+      height: 22px;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 10px;
+    }
+    .demo-frame-bar i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #94a3b8;
+      display: block;
+    }
+    .demo-frame-bar span {
+      margin-left: 6px;
+      font-size: 10.5px;
+      color: #475569;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .demo-frame img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top;
+      transition: transform 0.22s ease;
+    }
+    .demo-frame:hover img { transform: scale(1.02); }
+
+    /* Mobile quick-jump strip */
+    .mobile-nav {
+      display: none;
+      border-top: 1px solid var(--line);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .mobile-nav::-webkit-scrollbar { display: none; }
+    .mobile-nav-inner {
+      display: flex;
+      gap: 16px;
+      padding: 8px 16px;
+      white-space: nowrap;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .mobile-nav-inner a { color: var(--muted); }
+    .mobile-nav-inner a:hover { color: var(--accent); text-decoration: none; }
+
+    /* RentGuard PII Masking Micro-Demo */
+    .pii-sandbox {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+    .pii-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .pii-head h3 { font-size: 15px; font-weight: 700; color: var(--ink); }
+    .pii-head p { font-size: 12.5px; color: var(--subtle); margin-top: 2px; }
+    .pii-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .pii-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 14px;
+    }
+    .pii-box { min-width: 0; }
+    .pii-box label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .pii-input {
+      width: 100%;
+      min-height: 88px;
+      padding: 10px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: #f8fafc;
+      resize: vertical;
+      outline: none;
+    }
+    .pii-input:focus { border-color: var(--accent); background: #fff; }
+    .pii-output {
+      min-height: 88px;
+      padding: 10px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      background: #f8fafc;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .pii-output.bad { background: #fef2f2; border-color: #fecaca; }
+    .pii-output.good { background: #f0fdf4; border-color: #bbf7d0; }
+    .pii-mark-bad { background: #fee2e2; color: #991b1b; padding: 0 3px; border-radius: 3px; font-weight: 700; }
+    .pii-mark-ok { background: #dcfce7; color: #166534; padding: 0 3px; border-radius: 3px; font-weight: 600; }
+    .pii-status {
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .pii-status.bad { color: #991b1b; }
+    .pii-status.good { color: #166534; }
+    .pii-toggle {
+      display: inline-flex;
+      border: 1px solid var(--line-strong);
+      border-radius: 7px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .pii-toggle button {
+      border: none;
+      background: transparent;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .pii-toggle button.active-bad { background: #dc2626; color: #fff; }
+    .pii-toggle button.active-good { background: #166534; color: #fff; }
+
+    /* In-page Demo Preview Modal */
+    .preview-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .preview-modal.open { display: flex; }
+    .preview-dialog {
+      width: min(1240px, 100%);
+      height: min(88vh, 860px);
+      background: var(--surface);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .preview-bar {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--line);
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .preview-title { font-size: 14px; font-weight: 700; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .preview-actions { display: flex; gap: 8px; flex-shrink: 0; }
+    .preview-frame { flex: 1; width: 100%; border: none; background: #fff; }
+
+    /* Experience & Skills */
+    .exp-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .exp-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .exp-top h3 { font-size: 16px; font-weight: 700; }
+    .exp-date { font-size: 12.5px; color: var(--subtle); font-variant-numeric: tabular-nums; }
+    .exp-role { font-size: 13.5px; color: var(--accent); font-weight: 600; margin-bottom: 10px; }
+    .exp-list { padding-left: 18px; color: var(--muted); font-size: 13.5px; line-height: 1.68; }
+    .exp-list li { margin-bottom: 4px; }
+
+    .skill-row {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .skill-row h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
+    .skill-row p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 38px;
+      background: var(--surface);
+      font-size: 13px;
+      color: var(--subtle);
+    }
+    .foot-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 860px) {
+      .grid-3 { grid-template-columns: minmax(0, 1fr); }
+      .grid-2 { grid-template-columns: minmax(0, 1fr); }
+      .pii-grid { grid-template-columns: minmax(0, 1fr); }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      nav.links { display: none; }
+      .mobile-nav { display: block; }
+    }
+    @media (max-width: 480px) {
+      .hero { padding: 34px 0 26px; }
+      .container { padding: 0 16px; }
+      .hero h1 { font-size: 26px; }
+      .hero-eyebrow, .hero-lead { word-break: break-word; }
+      .btn { font-size: 13px; padding: 8px 13px; max-width: 100%; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .pii-sandbox { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span data-i18n="brand">金文修 · 作品集</span>
+      </div>
+      <nav class="links">
+        <a href="#demos" data-i18n="navDemos">互动 Demo</a>
+        <a href="#qwenpaw" data-i18n="navQwen">QwenPaw 公开作品</a>
+        <a href="#experience" data-i18n="navExp">实习与经历</a>
+        <a href="#skills" data-i18n="navSkills">能力与联系</a>
+      </nav>
+      <button id="langToggle" class="lang-btn" type="button">EN</button>
+    </div>
+    <div class="mobile-nav" aria-label="Mobile navigation">
+      <div class="mobile-nav-inner">
+        <a href="#demos" data-i18n="navDemos">互动 Demo</a>
+        <a href="#qwenpaw" data-i18n="navQwen">QwenPaw 公开作品</a>
+        <a href="#experience" data-i18n="navExp">实习与经历</a>
+        <a href="#skills" data-i18n="navSkills">能力与联系</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-eyebrow" data-i18n="eyebrow">南京工业大学 2028 届 · 智能建造（中建科工联合培养） · 南京线下可实习</div>
+      <h1 data-i18n="heroTitle">把真实业务核查与 AI 工具结合，<br />做出可直接上手的提效方案</h1>
+      <p class="hero-lead" data-i18n="heroLead">
+        曾在南京自如品质增长中心实习 5 个月，承接多表数据核对、异常订单排查和跨部门汇报。依托阿里巴巴通义千问（QwenPaw）与魔搭社区生态，独立主导需求拆解、规则设计与测试验收，完成双赛道 6/6 公开作品与 3 套离线可交互 Web Demo。寻求 2027 寒假日常实习及 2028 届暑期实习（数据分析 / AI 应用与策略产品 / ToB 交付与客户成功 / 项目管理）。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#demos" data-i18n="ctaDemos">试玩互动 Demo</a>
+        <button class="btn btn-accent" id="copyEmailBtn" type="button" data-i18n="ctaEmail">复制邮箱：Jinwenxiu1@outlook.com</button>
+        <a class="btn" href="https://www.modelscope.cn/profile/Eddie17" target="_blank" rel="noopener" data-i18n="ctaModelScope">魔搭主页 Eddie17 ↗</a>
+        <a class="btn" href="https://github.com/Eddie-uhm" target="_blank" rel="noopener">GitHub Eddie-uhm ↗</a>
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="num" data-i18n="m1Num">5 个月</div>
+          <div class="lbl" data-i18n="m1">南京自如数据处理与核查实习</div>
+        </div>
+        <div class="metric">
+          <div class="num">6 / 6</div>
+          <div class="lbl" data-i18n="m2">QwenPaw 双赛道过审公开作品</div>
+        </div>
+        <div class="metric">
+          <div class="num" data-i18n="m3Num">3 套</div>
+          <div class="lbl" data-i18n="m3">纯前端离线可交互 Demo</div>
+        </div>
+        <div class="metric">
+          <div class="num">CET-6</div>
+          <div class="lbl" data-i18n="m4">英文资料阅读 · 持 C2 驾照</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 互动 Demo -->
+  <section class="block" id="demos">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="demosTitle">可在线试玩的互动 Demo</h2>
+          <p data-i18n="demosDesc">均为纯前端离线演示页面，打开即可操作，所有演示数据均为虚构脱敏样本。</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div>
+            <div class="demo-frame" data-preview-url="demos/ziroom-audit/index.html" data-preview-title="自如反舞弊与品质核查工作台" title="点击站内预览">
+              <div class="demo-frame-bar"><i></i><i></i><i></i><span>demos/ziroom-audit</span></div>
+              <img src="assets/preview-ziroom.png" alt="自如反舞弊与品质核查工作台预览" loading="lazy" />
+            </div>
+            <div class="card-meta">
+              <span class="badge badge-blue">Web Demo</span>
+              <span class="badge" data-i18n="d1Tag">数据风控</span>
+            </div>
+            <h3 data-i18n="d1Title">自如反舞弊与品质核查工作台</h3>
+            <p data-i18n="d1Desc">来源于南京自如 5 个月真实核查场景：排查跨月挪单与搬家发券套利，内置病假/高口碑老客防误杀白名单、中文问数与交付验收看板。</p>
+            <div class="card-stats" data-i18n="d1Stat">月度核查 4.5h → &lt; 2 分钟 · 支持示例 CSV 演示</div>
+          </div>
+          <div class="card-links">
+            <button class="link-btn" type="button" data-preview-url="demos/ziroom-audit/index.html" data-preview-title="自如反舞弊与品质核查工作台" data-i18n="previewHere">站内快速试玩</button>
+            <a href="demos/ziroom-audit/index.html" target="_blank" rel="noopener" data-i18n="openDemo">新窗口打开 ↗</a>
+            <a href="demos/ziroom-audit/portfolio.html" target="_blank" rel="noopener" data-i18n="caseDeck">案例说明 ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="demo-frame" data-preview-url="demos/flowcraft/index.html" data-preview-title="FlowCraft 工作流与评测控制台" title="点击站内预览">
+              <div class="demo-frame-bar"><i></i><i></i><i></i><span>demos/flowcraft</span></div>
+              <img src="assets/preview-flowcraft.png" alt="FlowCraft 工作流与评测控制台预览" loading="lazy" />
+            </div>
+            <div class="card-meta">
+              <span class="badge badge-blue">Web Demo</span>
+              <span class="badge" data-i18n="d2Tag">AI 评测台</span>
+            </div>
+            <h3 data-i18n="d2Title">FlowCraft 工作流与评测控制台</h3>
+            <p data-i18n="d2Desc">面向企业 AI 落地的演示台：包含可控工作流蓝图、RAG 资料版本治理、黄金评测集对比以及安全红队拦截压测。</p>
+            <div class="card-stats" data-i18n="d2Stat">12 条黄金评测集 · 8 类越权与隐私红队测试</div>
+          </div>
+          <div class="card-links">
+            <button class="link-btn" type="button" data-preview-url="demos/flowcraft/index.html" data-preview-title="FlowCraft 工作流与评测控制台" data-i18n="previewHere">站内快速试玩</button>
+            <a href="demos/flowcraft/index.html" target="_blank" rel="noopener" data-i18n="openDemo">新窗口打开 ↗</a>
+            <a href="demos/flowcraft/portfolio.html" target="_blank" rel="noopener" data-i18n="caseDeck">案例说明 ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="demo-frame" data-preview-url="demos/deal-compass/index.html" data-preview-title="DealCompass 售前与 ROI 测算助手" title="点击站内预览">
+              <div class="demo-frame-bar"><i></i><i></i><i></i><span>demos/deal-compass</span></div>
+              <img src="assets/preview-dealcompass.png" alt="DealCompass 售前与 ROI 测算助手预览" loading="lazy" />
+            </div>
+            <div class="card-meta">
+              <span class="badge badge-blue">Web Demo</span>
+              <span class="badge" data-i18n="d3Tag">ToB 方案</span>
+            </div>
+            <h3 data-i18n="d3Title">DealCompass 售前与 ROI 测算助手</h3>
+            <p data-i18n="d3Desc">面向 B 端客户沟通的辅助原型：支持输入客户规模与人工成本实时测算回本周期、3 年自研与采购对比及常见商务红线提醒。</p>
+            <div class="card-stats" data-i18n="d3Stat">实时滑块测算 · 5 类常见法务/折扣风险提示</div>
+          </div>
+          <div class="card-links">
+            <button class="link-btn" type="button" data-preview-url="demos/deal-compass/index.html" data-preview-title="DealCompass 售前与 ROI 测算助手" data-i18n="previewHere">站内快速试玩</button>
+            <a href="demos/deal-compass/index.html" target="_blank" rel="noopener" data-i18n="openDemo">新窗口打开 ↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- QwenPaw 6/6 -->
+  <section class="block" id="qwenpaw">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="qTitle">阿里巴巴通义千问（QwenPaw）双赛道公开作品</h2>
+          <p data-i18n="qDesc">本人主导需求拆解、规则设计与测试验收（借助 AI 工具辅助编码），全部已在魔搭与 AgentScope 官方平台公开发布。</p>
+        </div>
+      </div>
+
+      <div class="pii-sandbox" aria-label="RentGuard PII masking demo">
+        <div class="pii-head">
+          <div>
+            <h3 data-i18n="piiTitle">交互实测：RentGuard 隐私脱敏顺序 Bug 修复对比</h3>
+            <p data-i18n="piiDesc">真实修复记录：若先替换手机号正则，18 位身份证中的连续 11 位会被误拆并残留首尾数字（全部样本均为虚构测试号）。</p>
+          </div>
+          <div class="pii-toggle" role="group" aria-label="Masking order mode">
+            <button type="button" id="piiModeBad" data-i18n="piiBad">错误顺序（先手机号）</button>
+            <button type="button" id="piiModeGood" class="active-good" data-i18n="piiGood">修复顺序（身份证优先）</button>
+          </div>
+        </div>
+        <div class="pii-presets">
+          <button type="button" class="chip" data-pii-preset="0" data-i18n="piiP1">示例 1：核查异常工单</button>
+          <button type="button" class="chip" data-pii-preset="1" data-i18n="piiP2">示例 2：门店退款申请</button>
+          <button type="button" class="chip" data-pii-preset="2" data-i18n="piiP3">示例 3：搬家券补贴复核</button>
+        </div>
+        <div class="pii-grid">
+          <div class="pii-box">
+            <label for="piiInput" data-i18n="piiInLabel">输入测试文本（可自行修改）</label>
+            <textarea id="piiInput" class="pii-input"></textarea>
+          </div>
+          <div class="pii-box">
+            <label data-i18n="piiOutLabel">脱敏输出预览</label>
+            <div id="piiOutput" class="pii-output good"></div>
+          </div>
+        </div>
+        <div id="piiStatus" class="pii-status good"></div>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter projects">
+        <button class="chip active" data-filter="all" type="button" data-i18n="fAll">全部 (6)</button>
+        <button class="chip" data-filter="agent" type="button" data-i18n="fAgent">Agent Card v3.0 (3)</button>
+        <button class="chip" data-filter="plugin" type="button" data-i18n="fPlugin">官方过审插件 (3)</button>
+      </div>
+
+      <div class="grid-3" id="qwenGrid">
+        <article class="card" data-category="agent">
+          <div>
+            <div class="card-meta">
+              <span class="badge badge-blue">Agent Card v3.0</span>
+              <span class="badge badge-ok" data-i18n="bVerified">实测 5/5</span>
+            </div>
+            <h3>RentGuard v3.0</h3>
+            <p data-i18n="qa1">连锁服务反舞弊核查与防误杀质检 Agent，支持中英文别名表头自动识别、定时巡检及飞书/钉钉双通道脱敏卡片，严格二次扫描确保零明文敏感信息。</p>
+          </div>
+          <div class="card-links">
+            <a href="https://www.modelscope.cn/agents/Eddie17/rentguard-audit-shield" target="_blank" rel="noopener" data-i18n="linkAgent">魔搭主页 ↗</a>
+            <a href="https://www.modelscope.cn/posts/441074" target="_blank" rel="noopener" data-i18n="linkPost">复盘文章 ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-category="agent">
+          <div>
+            <div class="card-meta">
+              <span class="badge badge-blue">Agent Card v3.0</span>
+              <span class="badge badge-ok" data-i18n="bVerified">实测 5/5</span>
+            </div>
+            <h3>DealCompass v3.0</h3>
+            <p data-i18n="qa2">ToB 售前 POC 与 ROI 沟通顾问，支持残缺输入零报错兜底、中文自然语言试算、3 年总拥有成本对比及 5 大商务法务红线拦截。</p>
+          </div>
+          <div class="card-links">
+            <a href="https://www.modelscope.cn/agents/Eddie17/deal-compass-advisor" target="_blank" rel="noopener" data-i18n="linkAgent">魔搭主页 ↗</a>
+            <a href="https://www.modelscope.cn/posts/441035" target="_blank" rel="noopener" data-i18n="linkPost">复盘文章 ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-category="agent">
+          <div>
+            <div class="card-meta">
+              <span class="badge badge-blue">Agent Card v3.0</span>
+              <span class="badge badge-ok" data-i18n="bVerified">实测 5/5</span>
+            </div>
+            <h3>RefinerUX v3.0</h3>
+            <p data-i18n="qa3">网页体验体检与可预览改版助手（Topic 12），内置真实 WCAG 2.1 对比度计算公式，在保留原页面导航与表格结构的前提下输出双屏对比改版。</p>
+          </div>
+          <div class="card-links">
+            <a href="https://www.modelscope.cn/agents/Eddie17/refiner-ux-auditor" target="_blank" rel="noopener" data-i18n="linkAgent">魔搭主页 ↗</a>
+            <a href="https://www.modelscope.cn/posts/441034" target="_blank" rel="noopener" data-i18n="linkPost">复盘文章 ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-category="plugin">
+          <div>
+            <div class="card-meta">
+              <span class="badge">Plugin v1.0</span>
+              <span class="badge badge-ok" data-i18n="bSafe">官方安全扫描通过</span>
+            </div>
+            <h3>rentguard-pii-shield</h3>
+            <p data-i18n="qp1">纯标准库隐私脱敏插件，固化身份证 → 手机号 → 银行卡 → 邮箱顺序，解决 18 位身份证被手机号正则误拆的真实 Bug。</p>
+          </div>
+          <div class="card-links">
+            <a href="https://platform.agentscope.io/plugins/rentguard-pii-shield" target="_blank" rel="noopener" data-i18n="linkPlugin">插件市场 ↗</a>
+            <a href="https://platform.agentscope.io/community/articles/374ce1172895a9eeea243d3a3a654b89" target="_blank" rel="noopener" data-i18n="linkDoc">说明文档 ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-category="plugin">
+          <div>
+            <div class="card-meta">
+              <span class="badge">Plugin v1.0</span>
+              <span class="badge badge-ok" data-i18n="bSafe">官方安全扫描通过</span>
+            </div>
+            <h3>dealcompass-roi-guard</h3>
+            <p data-i18n="qp2">零依赖商业测算与红线检查插件，一键校验折扣权限、免费二开、SLA 与知识产权转让等高风险承诺。</p>
+          </div>
+          <div class="card-links">
+            <a href="https://platform.agentscope.io/plugins/dealcompass-roi-guard" target="_blank" rel="noopener" data-i18n="linkPlugin">插件市场 ↗</a>
+            <a href="https://platform.agentscope.io/community/articles/1a7cf7ba6ef5a3c2e3537d6d11bb4ae0" target="_blank" rel="noopener" data-i18n="linkDoc">说明文档 ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-category="plugin">
+          <div>
+            <div class="card-meta">
+              <span class="badge">Plugin v1.0</span>
+              <span class="badge badge-ok" data-i18n="bSafe">官方安全扫描通过</span>
+            </div>
+            <h3>refinerux-wcag-auditor</h3>
+            <p data-i18n="qp3">网页色彩对比度与可读性检查插件，帮助快速排查浅灰字低对比度、缺少移动端视口与触控尺寸过小等问题。</p>
+          </div>
+          <div class="card-links">
+            <a href="https://platform.agentscope.io/plugins/refinerux-wcag-auditor" target="_blank" rel="noopener" data-i18n="linkPlugin">插件市场 ↗</a>
+            <a href="https://platform.agentscope.io/community/articles/91d83d130cd578235c43e8aba33853f2" target="_blank" rel="noopener" data-i18n="linkDoc">说明文档 ↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 实习与校园经历 -->
+  <section class="block" id="experience">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="expTitle">实习与校园经历</h2>
+          <p data-i18n="expDesc">所有内容与个人简历完全一致，欢迎随时核验。</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="exp-card">
+          <div class="exp-top">
+            <h3 data-i18n="e1Org">南京自如房屋租赁有限公司</h3>
+            <span class="exp-date">2026.07 – 2026.11</span>
+          </div>
+          <div class="exp-role" data-i18n="e1Role">品质增长中心 · 用户权益与品质管理 · 数据处理助理</div>
+          <ul class="exp-list">
+            <li data-i18n="e1b1">负责南京各门店与员工月度数据收集、字段统一及多表交叉核对（Excel 筛选、去重、VLOOKUP/透视表与图表）。</li>
+            <li data-i18n="e1b2">排查异常订单并核实归属依据，在跨部门小组会上汇报数据结论并跟进门店整改落地。</li>
+            <li data-i18n="e1b3">日常结合 ChatGPT、Claude、WorkBuddy 辅助整理说明材料与汇报初稿，并坚持逐条人工校验。</li>
+          </ul>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-top">
+            <h3 data-i18n="e2Org">南京工业大学 · 嘉木之音社团</h3>
+            <span class="exp-date">2024.09 – 2025.01</span>
+          </div>
+          <div class="exp-role" data-i18n="e2Role">副主席 · 招新统筹与宣讲答疑</div>
+          <ul class="exp-list">
+            <li data-i18n="e2b1">统筹社团招新目标拆解、渠道分工、场地物料与预算协调，按期推进活动落地。</li>
+            <li data-i18n="e2b2">负责现场宣讲答疑，面向新生介绍社团特点，分类汇总报名名单并持续跟进。</li>
+            <li data-i18n="e2b3">跟进宣传、场地、外联等小组执行进度，确保多线并行不遗漏。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 能力与联系 -->
+  <section class="block" id="skills">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="skillsTitle">核心技能与到岗安排</h2>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="skill-row">
+          <h4 data-i18n="s1h">数据处理与办公</h4>
+          <p data-i18n="s1p">熟练使用 Excel（筛选、去重、VLOOKUP/XLOOKUP、数据透视表、条件格式与图表）、PPT 及 Word 制作周报与汇报材料；持续精进 SQL 常用关联查询。</p>
+        </div>
+        <div class="skill-row">
+          <h4 data-i18n="s2h">AI 工具与落地验收</h4>
+          <p data-i18n="s2p">日常使用 ChatGPT、Claude、通义千问（QwenPaw）与 WorkBuddy 提升资料提炼与原型验证效率，习惯用清晰规则和人工复核守住准确性。</p>
+        </div>
+        <div class="skill-row">
+          <h4 data-i18n="s3h">语言、沟通与到岗</h4>
+          <p data-i18n="s3p">英语六级（CET-6），可阅读英文资料与行业信息；持 C2 驾照可配合本地外勤调研。2027 年 1 月 8 日放寒假后可南京线下每周 5 天到岗。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot-inner">
+      <span data-i18n="footLeft">© 2027 金文修 (Wenxiu Jin) · 南京工业大学 2028 届</span>
+      <span><span data-i18n="footNote">如需纯黑白 PDF 简历或预约面试，欢迎邮件联系：</span><a href="mailto:Jinwenxiu1@outlook.com">Jinwenxiu1@outlook.com</a> · <a href="https://www.modelscope.cn/profile/Eddie17" target="_blank" rel="noopener">ModelScope</a> · <a href="https://github.com/Eddie-uhm" target="_blank" rel="noopener">GitHub</a></span>
+    </div>
+  </footer>
+
+  <!-- In-page Demo Preview Modal -->
+  <div class="preview-modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="preview-dialog">
+      <div class="preview-bar">
+        <div class="preview-title" id="previewTitle">Demo 预览</div>
+        <div class="preview-actions">
+          <a class="btn" id="previewOpenNew" href="#" target="_blank" rel="noopener" style="padding:5px 11px;font-size:12.5px;" data-i18n="openDemo">新窗口打开 ↗</a>
+          <button class="btn" id="previewClose" type="button" style="padding:5px 11px;font-size:12.5px;" data-i18n="closeModal">关闭</button>
+        </div>
+      </div>
+      <iframe class="preview-frame" id="previewFrame" title="Demo preview"></iframe>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已复制到剪贴板</div>
+
+  <script>
+    const i18n = {
+      zh: {
+        brand: "金文修 · 作品集",
+        navDemos: "互动 Demo",
+        navQwen: "QwenPaw 公开作品",
+        navExp: "实习与经历",
+        navSkills: "能力与联系",
+        eyebrow: "南京工业大学 2028 届 · 智能建造（中建科工联合培养） · 南京线下可实习",
+        heroTitle: "把真实业务核查与 AI 工具结合，<br />做出可直接上手的提效方案",
+        heroLead: "曾在南京自如品质增长中心实习 5 个月，承接多表数据核对、异常订单排查和跨部门汇报。依托阿里巴巴通义千问（QwenPaw）与魔搭社区生态，独立主导需求拆解、规则设计与测试验收，完成双赛道 6/6 公开作品与 3 套离线可交互 Web Demo。寻求 2027 寒假日常实习及 2028 届暑期实习（数据分析 / AI 应用与策略产品 / ToB 交付与客户成功 / 项目管理）。",
+        ctaDemos: "试玩互动 Demo",
+        ctaEmail: "复制邮箱：Jinwenxiu1@outlook.com",
+        ctaModelScope: "魔搭主页 Eddie17 ↗",
+        m1Num: "5 个月",
+        m1: "南京自如数据处理与核查实习",
+        m2: "QwenPaw 双赛道过审公开作品",
+        m3Num: "3 套",
+        m3: "纯前端离线可交互 Demo",
+        m4: "英文资料阅读 · 持 C2 驾照",
+        demosTitle: "可在线试玩的互动 Demo",
+        demosDesc: "均为纯前端离线演示页面，打开即可操作，所有演示数据均为虚构脱敏样本。",
+        d1Tag: "数据风控",
+        d1Title: "自如反舞弊与品质核查工作台",
+        d1Desc: "来源于南京自如 5 个月真实核查场景：排查跨月挪单与搬家发券套利，内置病假/高口碑老客防误杀白名单、中文问数与交付验收看板。",
+        d1Stat: "月度核查 4.5h → < 2 分钟 · 支持示例 CSV 演示",
+        d2Tag: "AI 评测台",
+        d2Title: "FlowCraft 工作流与评测控制台",
+        d2Desc: "面向企业 AI 落地的演示台：包含可控工作流蓝图、RAG 资料版本治理、黄金评测集对比以及安全红队拦截压测。",
+        d2Stat: "12 条黄金评测集 · 8 类越权与隐私红队测试",
+        d3Tag: "ToB 方案",
+        d3Title: "DealCompass 售前与 ROI 测算助手",
+        d3Desc: "面向 B 端客户沟通的辅助原型：支持输入客户规模与人工成本实时测算回本周期、3 年自研与采购对比及常见商务红线提醒。",
+        d3Stat: "实时滑块测算 · 5 类常见法务/折扣风险提示",
+        previewHere: "站内快速试玩",
+        openDemo: "新窗口打开 ↗",
+        closeModal: "关闭",
+        caseDeck: "案例说明 ↗",
+        piiTitle: "交互实测：RentGuard 隐私脱敏顺序 Bug 修复对比",
+        piiDesc: "真实修复记录：若先替换手机号正则，18 位身份证中的连续 11 位会被误拆并残留首尾数字（全部样本均为虚构测试号）。",
+        piiBad: "错误顺序（先手机号）",
+        piiGood: "修复顺序（身份证优先）",
+        piiP1: "示例 1：核查异常工单",
+        piiP2: "示例 2：门店退款申请",
+        piiP3: "示例 3：搬家券补贴复核",
+        piiInLabel: "输入测试文本（可自行修改）",
+        piiOutLabel: "脱敏输出预览",
+        qTitle: "阿里巴巴通义千问（QwenPaw）双赛道公开作品",
+        qDesc: "本人主导需求拆解、规则设计与测试验收（借助 AI 工具辅助编码），全部已在魔搭与 AgentScope 官方平台公开发布。",
+        fAll: "全部 (6)",
+        fAgent: "Agent Card v3.0 (3)",
+        fPlugin: "官方过审插件 (3)",
+        bVerified: "实测 5/5",
+        bSafe: "官方安全扫描通过",
+        qa1: "连锁服务反舞弊核查与防误杀质检 Agent，支持中英文别名表头自动识别、定时巡检及飞书/钉钉双通道脱敏卡片，严格二次扫描确保零明文敏感信息。",
+        qa2: "ToB 售前 POC 与 ROI 沟通顾问，支持残缺输入零报错兜底、中文自然语言试算、3 年总拥有成本对比及 5 大商务法务红线拦截。",
+        qa3: "网页体验体检与可预览改版助手（Topic 12），内置真实 WCAG 2.1 对比度计算公式，在保留原页面导航与表格结构的前提下输出双屏对比改版。",
+        qp1: "纯标准库隐私脱敏插件，固化身份证 → 手机号 → 银行卡 → 邮箱顺序，解决 18 位身份证被手机号正则误拆的真实 Bug。",
+        qp2: "零依赖商业测算与红线检查插件，一键校验折扣权限、免费二开、SLA 与知识产权转让等高风险承诺。",
+        qp3: "网页色彩对比度与可读性检查插件，帮助快速排查浅灰字低对比度、缺少移动端视口与触控尺寸过小等问题。",
+        linkAgent: "魔搭主页 ↗",
+        linkPost: "复盘文章 ↗",
+        linkPlugin: "插件市场 ↗",
+        linkDoc: "说明文档 ↗",
+        expTitle: "实习与校园经历",
+        expDesc: "所有内容与个人简历完全一致，欢迎随时核验。",
+        e1Org: "南京自如房屋租赁有限公司",
+        e1Role: "品质增长中心 · 用户权益与品质管理 · 数据处理助理",
+        e1b1: "负责南京各门店与员工月度数据收集、字段统一及多表交叉核对（Excel 筛选、去重、VLOOKUP/透视表与图表）。",
+        e1b2: "排查异常订单并核实归属依据，在跨部门小组会上汇报数据结论并跟进门店整改落地。",
+        e1b3: "日常结合 ChatGPT、Claude、WorkBuddy 辅助整理说明材料与汇报初稿，并坚持逐条人工校验。",
+        e2Org: "南京工业大学 · 嘉木之音社团",
+        e2Role: "副主席 · 招新统筹与宣讲答疑",
+        e2b1: "统筹社团招新目标拆解、渠道分工、场地物料与预算协调，按期推进活动落地。",
+        e2b2: "负责现场宣讲答疑，面向新生介绍社团特点，分类汇总报名名单并持续跟进。",
+        e2b3: "跟进宣传、场地、外联等小组执行进度，确保多线并行不遗漏。",
+        skillsTitle: "核心技能与到岗安排",
+        s1h: "数据处理与办公",
+        s1p: "熟练使用 Excel（筛选、去重、VLOOKUP/XLOOKUP、数据透视表、条件格式与图表）、PPT 及 Word 制作周报与汇报材料；持续精进 SQL 常用关联查询。",
+        s2h: "AI 工具与落地验收",
+        s2p: "日常使用 ChatGPT、Claude、通义千问（QwenPaw）与 WorkBuddy 提升资料提炼与原型验证效率，习惯用清晰规则和人工复核守住准确性。",
+        s3h: "语言、沟通与到岗",
+        s3p: "英语六级（CET-6），可阅读英文资料与行业信息；持 C2 驾照可配合本地外勤调研。2027 年 1 月 8 日放寒假后可南京线下每周 5 天到岗。",
+        footLeft: "© 2027 金文修 (Wenxiu Jin) · 南京工业大学 2028 届",
+        footNote: "如需纯黑白 PDF 简历或预约面试，欢迎邮件联系：",
+        copied: "邮箱已复制：Jinwenxiu1@outlook.com"
+      },
+      en: {
+        brand: "Wenxiu Jin · Portfolio",
+        navDemos: "Live Demos",
+        navQwen: "QwenPaw Works",
+        navExp: "Experience",
+        navSkills: "Skills & Contact",
+        eyebrow: "Nanjing Tech University '28 · Intelligent Construction (CSCEC Joint Program) · Nanjing Onsite",
+        heroTitle: "Connecting real business audits with AI tools<br />to deliver practical, verifiable workflows",
+        heroLead: "5-month data processing intern at Nanjing Ziroom Quality Growth Center, experienced in multi-table reconciliation, anomaly audits, and cross-departmental reporting. Led requirements, rules, and QA across 6 published Alibaba QwenPaw entries and 3 offline interactive Web Demos. Open to Winter 2027 & Summer 2028 internships (Data Analytics / AI & Strategy Product / ToB Delivery & CSM / PMO).",
+        ctaDemos: "Try Live Demos",
+        ctaEmail: "Copy Email: Jinwenxiu1@outlook.com",
+        ctaModelScope: "ModelScope Eddie17 ↗",
+        m1Num: "5 Mos",
+        m1: "Ziroom Data & Quality Audit Intern",
+        m2: "Security-Scanned QwenPaw Entries",
+        m3Num: "3 Live",
+        m3: "Offline Interactive Web Demos",
+        m4: "English Documentation · C2 License",
+        demosTitle: "Interactive Web Demos",
+        demosDesc: "Zero-backend static prototypes ready to click through in any browser. All sample datasets are fictional and anonymized.",
+        d1Tag: "Risk & Audit",
+        d1Title: "Ziroom Anti-Fraud & Quality Workbench",
+        d1Desc: "Modeled on 5 months of real branch audits: flags cross-month order shifting and coupon arbitrage with medical-leave/reputation whitelists, NL-to-SQL lookup, and UAT tracking.",
+        d1Stat: "Monthly audit 4.5h → < 2 min · Sample CSV included",
+        d2Tag: "AI Evaluation",
+        d2Title: "FlowCraft Workflow & Eval Console",
+        d2Desc: "Enterprise AI demo workspace featuring controlled workflow blueprints, RAG knowledge governance, golden eval comparison, and safety red-teaming.",
+        d2Stat: "12 golden eval cases · 8 prompt-safety tests",
+        d3Tag: "B2B Presales",
+        d3Title: "DealCompass ROI & Presales Assistant",
+        d3Desc: "Lightweight B2B discussion prototype with interactive ROI sliders, 3-year Build vs. Buy TCO comparison, and commercial redline alerts.",
+        d3Stat: "Live What-If sliders · 5 legal/discount guardrails",
+        previewHere: "Preview Here",
+        openDemo: "Open Tab ↗",
+        closeModal: "Close",
+        caseDeck: "Case Overview ↗",
+        piiTitle: "Live Test: RentGuard PII Masking Order Bug Fix",
+        piiDesc: "Real bug caught in testing: running the phone regex before the 18-digit ID regex slices ID numbers and leaks residual digits (all samples are fictional).",
+        piiBad: "Buggy Order (Phone First)",
+        piiGood: "Fixed Order (ID First)",
+        piiP1: "Sample 1: Audit Ticket",
+        piiP2: "Sample 2: Refund Request",
+        piiP3: "Sample 3: Moving Coupon Check",
+        piiInLabel: "Test input (editable)",
+        piiOutLabel: "Masked output preview",
+        qTitle: "Alibaba QwenPaw Dual-Track Published Works",
+        qDesc: "Owned product scoping, rules, and verification (AI-assisted implementation). Published publicly on ModelScope and AgentScope Plugin Hub.",
+        fAll: "All (6)",
+        fAgent: "Agent Card v3.0 (3)",
+        fPlugin: "Scanned Plugins (3)",
+        bVerified: "5/5 Tests Passed",
+        bSafe: "Security Scan Passed",
+        qa1: "Service-chain audit & anti-false-positive agent with CN/EN header routing, scheduled checks, and dual-pass PII masking (zero residual leaks).",
+        qa2: "B2B presales POC & ROI advisor supporting sparse-input fallback, Chinese NL quick estimates, 3-year TCO, and 5 commercial redline intercepts.",
+        qa3: "Frontend UX & WCAG 2.1 contrast auditor that preserves page navigation and tables while producing side-by-side previewable refactors.",
+        qp1: "Pure-stdlib PII masking plugin enforcing ID → Phone → Bank → Email order, fixing the 18-digit ID regex overlap bug.",
+        qp2: "Zero-dependency ROI & guardrail checker flagging aggressive discounts, free custom dev, SLA guarantees, and IP transfer terms.",
+        qp3: "WCAG 2.1 contrast & mobile usability checker catching unreadable text, missing viewport tags, and undersized tap targets.",
+        linkAgent: "ModelScope ↗",
+        linkPost: "Write-up ↗",
+        linkPlugin: "Plugin Hub ↗",
+        linkDoc: "Docs ↗",
+        expTitle: "Internship & Campus Experience",
+        expDesc: "All details match my resume word-for-word.",
+        e1Org: "Nanjing Ziroom Co., Ltd.",
+        e1Role: "Quality Growth Center · Data Processing Assistant",
+        e1b1: "Reconciled monthly multi-branch Excel datasets using filtering, deduplication, VLOOKUP, Pivot Tables, and charts.",
+        e1b2: "Investigated anomalous orders, presented evidence-based findings in cross-team meetings, and tracked rectification.",
+        e1b3: "Used ChatGPT, Claude, and WorkBuddy to draft summaries and reports with strict manual accuracy checks.",
+        e2Org: "Jiamu Zhiyin Club, Nanjing Tech University",
+        e2Role: "Vice President · Recruitment & Coordination",
+        e2b1: "Coordinated end-to-end annual recruitment across goals, venues, materials, budget, and channel teams.",
+        e2b2: "Delivered onsite Q&A sessions and maintained structured sign-up trackers for follow-up.",
+        e2b3: "Tracked progress across publicity, logistics, and outreach teams to deliver on schedule.",
+        skillsTitle: "Skills & Availability",
+        s1h: "Data & Office",
+        s1p: "Proficient in Excel (VLOOKUP/XLOOKUP, Pivot Tables, Charts), PowerPoint, and Word for reporting; actively practicing SQL joins and aggregations.",
+        s2h: "AI Productivity & QA",
+        s2p: "Daily user of ChatGPT, Claude, Alibaba QwenPaw, and WorkBuddy for research and rapid prototyping, grounded in manual verification.",
+        s3h: "Languages & Availability",
+        s3p: "CET-6 (comfortable reading English docs) and C2 Driver's License. Available onsite in Nanjing 5 days/week starting Jan 8, 2027.",
+        footLeft: "© 2027 Wenxiu Jin · Nanjing Tech University Class of 2028",
+        footNote: "Email for PDF resume or interviews: ",
+        copied: "Copied: Jinwenxiu1@outlook.com"
+      }
+    };
+
+    let lang = "zh";
+    const toggleBtn = document.getElementById("langToggle");
+
+    function applyLang(next) {
+      lang = next;
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      toggleBtn.textContent = lang === "zh" ? "EN" : "中文";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (i18n[lang][key] !== undefined) {
+          el.innerHTML = i18n[lang][key];
+        }
+      });
+    }
+
+    toggleBtn.addEventListener("click", () => applyLang(lang === "zh" ? "en" : "zh"));
+
+    // Filter chips
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        const filter = chip.getAttribute("data-filter");
+        document.querySelectorAll("#qwenGrid .card").forEach((card) => {
+          const cat = card.getAttribute("data-category");
+          card.classList.toggle("hidden", filter !== "all" && cat !== filter);
+        });
+      });
+    });
+
+    // Copy email
+    const toast = document.getElementById("toast");
+    document.getElementById("copyEmailBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("Jinwenxiu1@outlook.com");
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = "Jinwenxiu1@outlook.com";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      toast.textContent = i18n[lang].copied;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    });
+
+    // In-page Demo Preview Modal
+    const previewModal = document.getElementById("previewModal");
+    const previewFrame = document.getElementById("previewFrame");
+    const previewTitle = document.getElementById("previewTitle");
+    const previewOpenNew = document.getElementById("previewOpenNew");
+
+    function openPreview(url, title) {
+      previewTitle.textContent = title;
+      previewOpenNew.href = url;
+      previewFrame.src = url;
+      previewModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closePreview() {
+      previewModal.classList.remove("open");
+      previewFrame.src = "";
+      document.body.style.overflow = "";
+    }
+    document.querySelectorAll("[data-preview-url]").forEach((el) => {
+      el.addEventListener("click", () => {
+        openPreview(el.getAttribute("data-preview-url"), el.getAttribute("data-preview-title"));
+      });
+    });
+    document.getElementById("previewClose").addEventListener("click", closePreview);
+    previewModal.addEventListener("click", (e) => {
+      if (e.target === previewModal) closePreview();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && previewModal.classList.contains("open")) closePreview();
+    });
+
+    // RentGuard PII Masking Micro-Demo (fictional test values only)
+    const PII_SAMPLES = [
+      "异常工单#9042：客户身份证 32010219950518432X，联系电话 13800138000，退款卡号 6222021234567890123，邮箱 demo_user@example.com。",
+      "门店退款复核：申请人 张三（身份证 110101199812153456），手机 13912345678，工行卡 6212260000112233445，回执 test.audit@example.org。",
+      "搬家发券核查：司机绑定 15000001234，关联证件 320106198807210019，结算卡 6228480401234567890，反馈 notice@example.net。"
+    ];
+    let piiMode = "good";
+    const piiInput = document.getElementById("piiInput");
+    const piiOutput = document.getElementById("piiOutput");
+    const piiStatus = document.getElementById("piiStatus");
+    const btnBad = document.getElementById("piiModeBad");
+    const btnGood = document.getElementById("piiModeGood");
+
+    function escHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function renderPii() {
+      const raw = piiInput.value || "";
+      let masked = raw;
+      if (piiMode === "bad") {
+        // Buggy order: phone regex runs before ID card and hits digits inside 18-digit ID / bank card
+        masked = masked
+          .replace(/1[3-9]\d{9}/g, "[PHONE]")
+          .replace(/\b\d{17}[\dXx]\b/g, "[ID_CARD]")
+          .replace(/\b\d{16,19}\b/g, "[BANK_CARD]")
+          .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "[EMAIL]");
+      } else {
+        // Fixed RentGuard order: ID -> Bank Card (16-19 digits) -> Phone (11 digits) -> Email
+        masked = masked
+          .replace(/\b\d{17}[\dXx]\b/g, "[ID_CARD]")
+          .replace(/\b\d{16,19}\b/g, "[BANK_CARD]")
+          .replace(/(?<!\d)1[3-9]\d{9}(?!\d)/g, "[PHONE]")
+          .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "[EMAIL]");
+      }
+
+      const leaked = /\d{3,}\[PHONE\]|\[PHONE\]\d{2,}|\d{11,}/.test(masked);
+      let display = escHtml(masked);
+      if (piiMode === "bad") {
+        display = display
+          .replace(/(\d*\[PHONE\]\d*)/g, '<span class="pii-mark-bad">$1</span>')
+          .replace(/(\[(?:ID_CARD|BANK_CARD|EMAIL)\])/g, '<span class="pii-mark-ok">$1</span>');
+      } else {
+        display = display.replace(/(\[(?:ID_CARD|BANK_CARD|PHONE|EMAIL)\])/g, '<span class="pii-mark-ok">$1</span>');
+      }
+
+      piiOutput.innerHTML = display;
+      piiOutput.className = "pii-output " + (leaked ? "bad" : "good");
+      piiStatus.className = "pii-status " + (leaked ? "bad" : "good");
+      if (lang === "en") {
+        piiStatus.textContent = leaked
+          ? "Leak detected: phone regex sliced long ID / bank card digits and left partial fragments exposed."
+          : "Secondary scan passed: ID card, bank card, phone, and email masked cleanly with zero residual fragments.";
+      } else {
+        piiStatus.textContent = leaked
+          ? "检测到误拆残留：手机号正则提前截断了身份证/银行卡中间 11 位，导致首尾数字明文泄漏。"
+          : "二次扫描通过：身份证、银行卡、手机号与邮箱全部完整脱敏，零明文数字残留。";
+      }
+    }
+
+    btnBad.addEventListener("click", () => {
+      piiMode = "bad";
+      btnBad.className = "active-bad";
+      btnGood.className = "";
+      renderPii();
+    });
+    btnGood.addEventListener("click", () => {
+      piiMode = "good";
+      btnGood.className = "active-good";
+      btnBad.className = "";
+      renderPii();
+    });
+    document.querySelectorAll("[data-pii-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        piiInput.value = PII_SAMPLES[Number(btn.getAttribute("data-pii-preset"))] || PII_SAMPLES[0];
+        renderPii();
+      });
+    });
+    piiInput.addEventListener("input", renderPii);
+    piiInput.value = PII_SAMPLES[0];
+    renderPii();
+
+    // Refresh PII status string when language toggles
+    toggleBtn.addEventListener("click", renderPii);
+  </script>
+</body>
+</html>
